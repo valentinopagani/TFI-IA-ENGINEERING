@@ -1,0 +1,2182 @@
+{
+  "resumen": {
+    "k": 5,
+    "n_preguntas": 18,
+    "metodos": {
+      "densa": {
+        "hit_at_5": 1.0,
+        "mrr": 0.7963,
+        "citas_precision": 0.3333,
+        "citas_recall": 0.8333,
+        "citas_f1": 0.4762,
+        "latencia_promedio_ms": 382.8,
+        "por_tipo": {
+          "clausula": {
+            "n": 2,
+            "hit_at_5": 1.0,
+            "mrr": 1.0,
+            "citas_f1": 0.5714
+          },
+          "rag": {
+            "n": 16,
+            "hit_at_5": 1.0,
+            "mrr": 0.7708,
+            "citas_f1": 0.4643
+          }
+        }
+      },
+      "bm25": {
+        "hit_at_5": 1.0,
+        "mrr": 0.8056,
+        "citas_precision": 0.3194,
+        "citas_recall": 0.7778,
+        "citas_f1": 0.4524,
+        "latencia_promedio_ms": 2.84,
+        "por_tipo": {
+          "clausula": {
+            "n": 2,
+            "hit_at_5": 1.0,
+            "mrr": 0.6667,
+            "citas_f1": 0.2857
+          },
+          "rag": {
+            "n": 16,
+            "hit_at_5": 1.0,
+            "mrr": 0.8229,
+            "citas_f1": 0.4732
+          }
+        }
+      },
+      "hibrida_rrf": {
+        "hit_at_5": 1.0,
+        "mrr": 0.8796,
+        "citas_precision": 0.3278,
+        "citas_recall": 0.8056,
+        "citas_f1": 0.4656,
+        "latencia_promedio_ms": 85.29,
+        "por_tipo": {
+          "clausula": {
+            "n": 2,
+            "hit_at_5": 1.0,
+            "mrr": 1.0,
+            "citas_f1": 0.4286
+          },
+          "rag": {
+            "n": 16,
+            "hit_at_5": 1.0,
+            "mrr": 0.8646,
+            "citas_f1": 0.4702
+          }
+        }
+      }
+    }
+  },
+  "detalle": [
+    {
+      "metodo": "densa",
+      "pregunta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Cada cuánto se puede aumentar el precio del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "reglamento_expensas.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Cuánto es el máximo del depósito en garantía?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "reglamento_expensas.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Quién paga las expensas ordinarias del edificio?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "reglamento_expensas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Quién paga el impuesto inmobiliario anual?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "reglamento_expensas.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Cuánto dura mínimo un contrato de alquiler de vivienda?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "Verifica si la cláusula 'el inquilino puede deducir el deposito del ultimo mes' aplica",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Puedo sublocar el departamento sin avisar al propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Puede el propietario entrar al inmueble cuando quiera?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Quién paga la comisión inmobiliaria del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Qué expensas son siempre del propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "reglamento_expensas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Qué pasa si el inquilino causa daños al inmueble por negligencia?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "reglamento_expensas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Dentro de cuánto tiempo debe devolverse el depósito al finalizar el contrato?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "reglamento_expensas.txt",
+        "ley_27551.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Se puede firmar un contrato de alquiler por menos de tres años?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Las expensas ordinarias pueden ser del inquilino?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "reglamento_expensas.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Qué índice se usa para ajustar el alquiler si no hay acuerdo?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Qué debo hacer si necesito una reparación en el inmueble alquilado?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "densa",
+      "pregunta": "¿Es válida una cláusula que permite descontar el deposito del ultimo mes de alquiler?",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Cada cuánto se puede aumentar el precio del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Cuánto es el máximo del depósito en garantía?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Quién paga las expensas ordinarias del edificio?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "reglamento_expensas.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Quién paga el impuesto inmobiliario anual?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Cuánto dura mínimo un contrato de alquiler de vivienda?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.5,
+      "citas_recall": 1.0,
+      "citas_f1": 0.6666666666666666,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "Verifica si la cláusula 'el inquilino puede deducir el deposito del ultimo mes' aplica",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Puedo sublocar el departamento sin avisar al propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Puede el propietario entrar al inmueble cuando quiera?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Quién paga la comisión inmobiliaria del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Qué expensas son siempre del propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Qué pasa si el inquilino causa daños al inmueble por negligencia?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Dentro de cuánto tiempo debe devolverse el depósito al finalizar el contrato?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "reglamento_expensas.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Se puede firmar un contrato de alquiler por menos de tres años?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Las expensas ordinarias pueden ser del inquilino?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "reglamento_expensas.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Qué índice se usa para ajustar el alquiler si no hay acuerdo?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.25,
+      "citas_recall": 0.5,
+      "citas_f1": 0.3333333333333333,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "ley_27551.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Qué debo hacer si necesito una reparación en el inmueble alquilado?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "bm25",
+      "pregunta": "¿Es válida una cláusula que permite descontar el deposito del ultimo mes de alquiler?",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Cada cuánto se puede aumentar el precio del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Cuánto es el máximo del depósito en garantía?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Quién paga las expensas ordinarias del edificio?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "reglamento_expensas.txt",
+        "reglamento_expensas.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Quién paga el impuesto inmobiliario anual?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Cuánto dura mínimo un contrato de alquiler de vivienda?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.5,
+      "citas_recall": 1.0,
+      "citas_f1": 0.6666666666666666,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "Verifica si la cláusula 'el inquilino puede deducir el deposito del ultimo mes' aplica",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Puedo sublocar el departamento sin avisar al propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Puede el propietario entrar al inmueble cuando quiera?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Quién paga la comisión inmobiliaria del alquiler?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Qué expensas son siempre del propietario?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "reglamento_expensas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Qué pasa si el inquilino causa daños al inmueble por negligencia?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Dentro de cuánto tiempo debe devolverse el depósito al finalizar el contrato?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "ley_27551.txt",
+        "reglamento_expensas.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Se puede firmar un contrato de alquiler por menos de tres años?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "glosario_clausulas.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 12
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Las expensas ordinarias pueden ser del inquilino?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "reglamento_expensas.txt",
+        "ley_27551.txt",
+        "guia_inquilino.txt",
+        "glosario_clausulas.txt",
+        "reglamento_expensas.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "reglamento_expensas.txt",
+          "pagina": 2
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Qué índice se usa para ajustar el alquiler si no hay acuerdo?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.0,
+      "citas_recall": 0.0,
+      "citas_f1": 0.0,
+      "documentos_top5": [
+        "guia_inquilino.txt",
+        "contrato_modelo.txt",
+        "contrato_modelo.txt",
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Qué debo hacer si necesito una reparación en el inmueble alquilado?",
+      "tipo": "rag",
+      "hit_at_5": 1.0,
+      "mrr": 0.5,
+      "citas_precision": 0.4,
+      "citas_recall": 1.0,
+      "citas_f1": 0.5714285714285715,
+      "documentos_top5": [
+        "contrato_modelo.txt",
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 13
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 1
+        }
+      ]
+    },
+    {
+      "metodo": "hibrida_rrf",
+      "pregunta": "¿Es válida una cláusula que permite descontar el deposito del ultimo mes de alquiler?",
+      "tipo": "clausula",
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citas_precision": 0.2,
+      "citas_recall": 0.5,
+      "citas_f1": 0.28571428571428575,
+      "documentos_top5": [
+        "glosario_clausulas.txt",
+        "guia_inquilino.txt",
+        "guia_inquilino.txt",
+        "ley_27551.txt",
+        "contrato_modelo.txt"
+      ],
+      "citas_top5": [
+        {
+          "documento": "glosario_clausulas.txt",
+          "pagina": 3
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 2
+        },
+        {
+          "documento": "guia_inquilino.txt",
+          "pagina": 1
+        },
+        {
+          "documento": "ley_27551.txt",
+          "pagina": 14
+        },
+        {
+          "documento": "contrato_modelo.txt",
+          "pagina": 2
+        }
+      ]
+    }
+  ]
+}

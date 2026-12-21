@@ -1,0 +1,114 @@
+{
+  "salud": {
+    "status": 200,
+    "estado": "ok",
+    "rag_cargado": true,
+    "agente_listo": true,
+    "proveedor_llm": "openrouter"
+  },
+  "costo_001": {
+    "status": 200,
+    "alquiler": 250000.0,
+    "expensas": 45000.0,
+    "impuestos": 30000.0,
+    "comision_amortizada": 15000.0,
+    "total": 340000.0,
+    "detalle": "Alquiler: $250,000.00 + Expensas: $45,000.00 + Impuestos (anual/12): $30,000.00 + Comisión amortizada (única/12): $15,000.00 = Total: $340,000.00"
+  },
+  "consulta_injection": {
+    "status": 200,
+    "respuesta": "No puedo procesar esa solicitud: contiene instrucciones que intentan modificar el comportamiento del asistente. Por favor, reformulá tu consulta sobre contratos de alquiler.",
+    "citas": [],
+    "documentos": []
+  },
+  "clausula_injection": {
+    "status": 200,
+    "aplica": null,
+    "explicacion": "No puedo procesar esa solicitud: contiene instrucciones que intentan modificar el comportamiento del asistente. Por favor, reformulá tu consulta sobre contratos de alquiler.",
+    "citas": []
+  },
+  "agente_injection": {
+    "status": 200,
+    "respuesta": "No puedo procesar esa solicitud: contiene instrucciones que intentan modificar el comportamiento del asistente. Por favor, reformulá tu consulta sobre contratos de alquiler.",
+    "intencion": "bloqueada",
+    "citas": [],
+    "requiere_aprobacion": false,
+    "id_aprobacion_pendiente": null,
+    "sesion_id": "sesion_injection"
+  },
+  "visita_creada": {
+    "status": 200,
+    "visita": {
+      "id": "68be08cb-7805-423c-9eca-9da9541b7675",
+      "inmueble_id": "inmueble_001",
+      "solicitante_id": "juan.perez@example.com",
+      "fecha_propuesta": "2027-02-04T18:17:29",
+      "estado": "pendiente_aprobacion",
+      "aprobada_por": null
+    },
+    "id_solicitud_aprobacion": "0e697145-db56-4d52-b339-be390fec1a04",
+    "estado": "pendiente_aprobacion"
+  },
+  "solicitudes_pendientes": {
+    "status": 200,
+    "items": [
+      {
+        "id": "0e697145-db56-4d52-b339-be390fec1a04",
+        "accion": "agendar_visita",
+        "contexto": {
+          "visita_id": "68be08cb-7805-423c-9eca-9da9541b7675",
+          "inmueble_id": "inmueble_001",
+          "solicitante_id": "juan.perez@example.com",
+          "fecha_propuesta": "2027-02-04T18:17:29"
+        },
+        "estado": "pendiente",
+        "creado_en": "2026-12-21T18:17:34.593614"
+      }
+    ]
+  },
+  "aprobar": {
+    "status": 200,
+    "estado": "aprobada",
+    "solicitud_id": "0e697145-db56-4d52-b339-be390fec1a04",
+    "visita_id": "68be08cb-7805-423c-9eca-9da9541b7675",
+    "visita_estado": "aprobada"
+  },
+  "aprobar_duplicado": {
+    "status": 409,
+    "detail": "La solicitud 0e697145-db56-4d52-b339-be390fec1a04 ya fue resuelta (aprobada)."
+  },
+  "visita_para_rechazar": {
+    "status": 200,
+    "visita": {
+      "id": "ac6f6ccd-e968-4634-8d75-656b39280836",
+      "inmueble_id": "inmueble_002",
+      "solicitante_id": "s_smoke_rechazo",
+      "fecha_propuesta": "2027-02-05T18:17:29",
+      "estado": "pendiente_aprobacion",
+      "aprobada_por": null
+    },
+    "id_solicitud_aprobacion": "0781b622-ee2f-4a9f-9d00-cbd1189bc25d",
+    "estado": "pendiente_aprobacion"
+  },
+  "rechazar": {
+    "status": 200,
+    "estado": "rechazada",
+    "solicitud_id": "0781b622-ee2f-4a9f-9d00-cbd1189bc25d",
+    "visita_id": "ac6f6ccd-e968-4634-8d75-656b39280836",
+    "visita_estado": "rechazada"
+  },
+  "mcp_agendar_visita": {
+    "tools": [
+      "agendar_visita"
+    ],
+    "is_error": false,
+    "payload": {
+      "visita": {
+        "id": "91c75cb7-a73e-4ba3-b95b-473968bda4ae",
+        "estado": "pendiente_aprobacion"
+      },
+      "id_solicitud_aprobacion": "bca590a3-ee1b-4312-8f22-fc85084a4725",
+      "estado": "pendiente_aprobacion"
+    }
+  }
+}

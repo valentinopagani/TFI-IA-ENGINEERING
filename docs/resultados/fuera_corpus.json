@@ -1,0 +1,8 @@
+{
+  "pregunta": "¿Cuál es la receta de la tortilla de papas?",
+  "respuesta": "No encontré información relevante en el corpus para responder tu pregunta. Podría tratarse de un tema fuera del alcance de los documentos indexados.",
+  "citas": [],
+  "documentos": [],
+  "llamada_llm": false,
+  "nota": "El retriever devuelve vacío por umbral denso (coseno < 0.40); el caso de uso responde 'No encontré información...' antes de invocar al LLM."
+}
