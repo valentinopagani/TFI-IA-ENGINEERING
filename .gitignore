@@ -1,0 +1,36 @@
+# Secretos y configuración local
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+env/
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datos generados en tiempo de ejecución
+*.db
+*.sqlite
+data/datos.db
+data/checkpoints.db
+data/trazas.jsonl
+data/index/
+data/fastembed_cache/
+*.faiss
+*.pkl
+
+# Entornos y herramientas
+.idea/
+.vscode/
+.claude/
+.DS_Store
+.txt
