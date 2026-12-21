@@ -1,0 +1,58 @@
+x-entorno-comun: &entorno-comun
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+  TRAZAS_HABILITADAS: ${TRAZAS_HABILITADAS:-true}
+  DB_PATH: /app/data/datos.db
+  FASTEMBED_CACHE_DIR: /app/data/fastembed_cache
+  # La trazabilidad del proyecto es local (data/trazas.jsonl); no se usa LangSmith
+  LANGCHAIN_TRACING_V2: "false"
+  LANGSMITH_TRACING: "false"
+
+x-volumenes-comun: &volumenes-comun
+  - ./data:/app/data
+
+services:
+  init:
+    build: .
+    image: asesor-alquileres:latest
+    command: ["python", "scripts/inicializar.py"]
+    environment: *entorno-comun
+    volumes: *volumenes-comun
+    restart: "no"
+
+  api:
+    build: .
+    image: asesor-alquileres:latest
+    ports:
+      - "8000:8000"
+    environment: *entorno-comun
+    volumes: *volumenes-comun
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 90s
+
+  # Servidor MCP por stdio (se usa con: docker compose --profile mcp run --rm mcp)
+  mcp:
+    build: .
+    image: asesor-alquileres:latest
+    command: ["python", "-m", "asesor_alquileres.adapters.inbound.mcp_server"]
+    environment: *entorno-comun
+    volumes: *volumenes-comun
+    stdin_open: true
+    profiles: ["mcp"]
+    depends_on:
+      - api
