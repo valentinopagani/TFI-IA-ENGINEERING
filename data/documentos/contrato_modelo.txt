@@ -1,0 +1,41 @@
+[[Pagina 1]]
+CONTRATO MODELO DE ALQUILER URBANO DE VIVIENDA
+Cláusulas tipo para contratos de locación
+
+CLÁUSULA PRIMERA - PARTES
+Por una parte, el propietario (locador) y, por la otra, el inquilino (locatario), acuerdan celebrar el presente contrato de locación de vivienda bajo las siguientes condiciones:
+
+CLÁUSULA SEGUNDA - OBJETO
+Se loca el inmueble ubicado en [dirección], ciudad de [ciudad], destinado exclusivamente a vivienda de familia del inquilino y su grupo familiar.
+
+CLÁUSULA TERCERA - DURACIÓN
+El presente contrato tendrá una duración de tres (3) años a contar desde el [fecha_inicio] hasta el [fecha_fin]. Vencido dicho plazo, se prorrogará automáticamente por igual período salvo notificación en contrario con sesenta (60) días de anticipación.
+
+[[Pagina 2]]
+CLÁUSULA CUARTA - PRECIO Y FORMA DE PAGO
+El alquiler mensual es de $[monto], pagadero en los primeros cinco (5) días de cada mes. El ajuste se realizará cada seis (6) meses conforme al índice pactado.
+
+CLÁUSULA QUINTA - DEPÓSITO EN GARANTÍA
+El inquilino deposita la suma de $[monto] a título de depósito en garantía, equivalente a un mes de alquiler. Dicho depósito será devuelto al finalizar el contrato dentro de los treinta (30) días, descontando únicamente daños al inmueble. Queda expresamente prohibido deducir el depósito del último mes de alquiler.
+
+CLÁUSULA SEXTA - EXPENSAS
+Las expensas ordinarias del edificio son a cargo del propietario, salvo que se pacte expresamente lo contrario por escrito. Las expensas extraordinarias son siempre a cargo del propietario.
+
+CLÁUSULA SÉPTIMA - IMPUESTOS
+El impuesto inmobiliario anual es a cargo del propietario.
+
+[[Pagina 3]]
+CLÁUSULA OCTAVA - COMISIÓN INMOBILIARIA
+La comisión por la operación de alquiler, equivalente al [porcentaje]% de un año de alquiler, es a cargo del propietario salvo pacto en contrario.
+
+CLÁUSULA NOVENA - USO DEL INMUEBLE
+El inquilino se obliga a hacer un uso razonable del inmueble, responder por los daños que cause por culpa o negligencia, y comunicar al propietario cualquier necesidad de reparación.
+
+CLÁUSULA DÉCIMA - FINALIZACIÓN
+Al finalizar el contrato, el inquilino devolverá el inmueble en el estado en que lo recibió, salvo el deterioro por el uso normal.
+
+CLÁUSULA DÉCIMA PRIMERA - CESIÓN Y SUBLOCACIÓN
+El inquilino no podrá ceder el contrato ni sublocar el inmueble sin el consentimiento previo y por escrito del propietario.
+
+CLÁUSULA DÉCIMA SEGUNDA - INGRESO DEL PROPIETARIO
+El propietario no podrá ingresar al inmueble sin consentimiento del inquilino, salvo en caso de urgencia o reparaciones necesarias con preaviso razonable.
