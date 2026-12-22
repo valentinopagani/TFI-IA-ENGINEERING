@@ -1,35 +1,43 @@
 [[Pagina 1]]
-GUÍA DE DERECHOS DEL INQUILINO
-Preguntas frecuentes y consejos para inquilinos de vivienda
+GUÍA DE DERECHOS Y OBLIGACIONES DEL INQUILINO
+Preguntas frecuentes sobre locaciones de vivienda en Argentina (texto vigente 2026)
 
-1. ¿Cuánto dura mínimo un contrato de alquiler?
-Según la Ley de Alquileres (Ley 27.551), todo contrato de locación de vivienda tiene una duración mínima de tres (3) años. No podés firmar un contrato por menos tiempo si querés estar protegido por esta ley.
+Marco normativo: Código Civil y Comercial de la Nación, arts. 1187 a 1226. La Ley 27.551 fue derogada por el DNU 70/2023. La Ley 27.737 modificó el art. 1201 y el DNU 70/2023 sustituyó los arts. 1198, 1199 y 1221. El art. 1222 fue incorporado por la Ley 27.831 (B.O. 14/12/2026).
 
-2. ¿Cada cuánto se puede aumentar el alquiler?
-El precio del alquiler puede ajustarse una sola vez cada seis (6) meses, conforme al índice que acuerden con el propietario o, a falta de acuerdo, según el índice de precios al consumidor (INDEC).
+1. ¿Cuánto dura un contrato de alquiler?
+El plazo lo fijan libremente las partes (art. 1198). Si el contrato no establece plazo, la locación de vivienda permanente dura dos (2) años y las locaciones con otros destinos duran tres (3) años. El máximo es de veinte (20) años para vivienda y cincuenta (50) para otros destinos (art. 1197). Ya no rige un plazo mínimo legal obligatorio de tres años.
 
-3. ¿Cuánto es el depósito en garantía?
-El depósito en garantía no puede exceder el equivalente a un (1) mes de alquiler. Al finalizar el contrato, el propietario debe devolvértelo dentro de los 30 días, descontando únicamente daños al inmueble que no correspondan al uso normal.
+2. ¿Cada cuánto se puede ajustar el alquiler?
+Las partes pueden pactar libremente la periodicidad y el índice de ajuste, público o privado, expresado en la misma moneda del contrato (art. 1199). No hay una periodicidad mínima legal de seis meses. Si el índice pactado deja de publicarse y el precio está en pesos, se usa un índice oficial similar del INDEC.
+
+3. ¿Cuánto puede ser el depósito en garantía?
+Las partes determinan libremente el monto, la moneda y la forma de devolución del depósito (art. 1196). No hay un tope legal de un mes de alquiler en el texto vigente. Conviene pactar por escrito el monto, el plazo de devolución y las deducciones admitidas.
 
 [[Pagina 2]]
 4. ¿Puedo descontar el depósito del último mes de alquiler?
-NO. Está expresamente prohibido deducir el depósito en garantía del último mes de alquiler. El depósito es una garantía, no un pago anticipado.
+El CCyC no contiene una prohibición legal general: las partes pueden acordar la forma de devolución del depósito (art. 1196). Si el contrato no lo autoriza expresamente, no corresponde imputarlo unilateralmente al último mes. La cláusula que lo permita debe estar redactada de forma clara.
 
 5. ¿Quién paga las expensas?
-Las expensas ordinarias son a cargo del propietario, salvo que en el contrato se acuerde expresamente lo contrario por escrito. Las expensas extraordinarias son siempre del propietario.
+El inquilino solo puede ser obligado a pagar las expensas que deriven de gastos habituales, entendidos como los servicios normales y permanentes a su disposición, sean ordinarios o extraordinarios (art. 1209). Las expensas extraordinarias que no sean gastos habituales quedan a cargo del propietario. Una cláusula que traslade al inquilino todas las expensas extraordinarias no es aplicable.
 
 6. ¿Quién paga el impuesto inmobiliario?
-El impuesto inmobiliario anual es a cargo del propietario.
+El impuesto inmobiliario y las cargas que gravan la cosa son del propietario; el inquilino paga las cargas y contribuciones que se originen en el destino o la actividad que desarrolla (art. 1209).
+
+7. ¿Quién paga la comisión inmobiliaria?
+La comisión debe estar pactada. Si el contrato la pone a cargo del inquilino, integra su costo de ingreso; si no lo hace, queda a cargo de quien la haya convenido con la inmobiliaria. No hay una regla legal que la imponga siempre al propietario.
 
 [[Pagina 3]]
-7. ¿Quién paga la comisión inmobiliaria?
-La comisión inmobiliaria por la operación de alquiler es a cargo del propietario, salvo pacto expreso en contrario.
-
-8. ¿Puede el propietario entrar al inmueble?
-No. El propietario no puede ingresar sin tu consentimiento, salvo en caso de urgencia o para reparaciones necesarias con preaviso razonable.
+8. ¿Puede el propietario entrar al inmueble cuando quiera?
+El CCyC no autoriza un ingreso arbitrario. Es habitual pactar que el propietario solo ingrese con consentimiento del inquilino, salvo urgencia o reparaciones necesarias con preaviso razonable. Para reparaciones, rigen los avisos y plazos del art. 1201.
 
 9. ¿Qué pasa si hay daños al inmueble?
-Debés responder por los daños que causes por culpa o negligencia. El desgaste por uso normal no es tu responsabilidad.
+El inquilino responde por los deterioros causados por su culpa, incluso por visitantes ocasionales, pero no por el desgaste del mero transcurso del tiempo y el uso regular (arts. 1206 y 1210). El propietario debe conservar la cosa apta para el uso convenido (art. 1201).
 
 10. ¿Puedo sublocar o ceder el contrato?
-No podés ceder el contrato ni sublocar sin el consentimiento previo y por escrito del propietario.
+La cesión requiere los requisitos de los arts. 1636 y siguientes (art. 1213). La sublocación de parte del inmueble está permitida si no hay pacto en contrario: hay que comunicar por medio fehaciente el nombre, domicilio y destino del sublocatario; el propietario puede oponerse dentro de los diez días y su silencio importa conformidad (art. 1214). Un contrato puede prohibirla o exigir consentimiento escrito.
+
+11. ¿Puedo rescindir antes del vencimiento?
+Sí. El inquilino puede resolver la contratación en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro, calculado desde la notificación de la rescisión hasta la fecha de finalización pactada (art. 1221). Una cláusula que permita rescindir sin pagar nada no se ajusta a esa regla legal.
+
+12. ¿Qué pasa cuando termina el contrato?
+Si el inquilino sigue en la tenencia, no hay tácita reconducción: la locación continúa en los mismos términos hasta que cualquiera de las partes la dé por concluida mediante comunicación fehaciente (art. 1218). Para el desalojo por falta de pago en vivienda, el propietario debe intimar fehacientemente y otorgar al menos diez días corridos (art. 1222).

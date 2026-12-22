@@ -1,15 +1,16 @@
 """Puerto de confirmación humana antes de acciones de escritura."""
 
 from abc import ABC, abstractmethod
+from typing import Any
 
-from asesor_alquileres.domain.models import SolicitudAprobacion
+from asesor_alquileres.domain.models import AccionAprobacion, SolicitudAprobacion
 
 
 class ApprovalPort(ABC):
     """Gestiona solicitudes de aprobación humana (human-in-the-loop)."""
 
     @abstractmethod
-    def solicitar_aprobacion(self, accion: str, contexto: dict) -> str:
+    def solicitar_aprobacion(self, accion: AccionAprobacion, contexto: dict[str, Any]) -> str:
         """Registra una solicitud pendiente y devuelve su id."""
 
     @abstractmethod
@@ -17,12 +18,8 @@ class ApprovalPort(ABC):
         ...
 
     @abstractmethod
-    def esta_aprobada(self, id_solicitud: str) -> bool:
-        ...
-
-    @abstractmethod
     def resolver_solicitud(
-        self, id_solicitud: str, aprobada: bool, por: str
+        self, id_solicitud: str, aprobada: bool, resuelto_por: str
     ) -> SolicitudAprobacion:
         """Marca la solicitud como aprobada o rechazada."""
 

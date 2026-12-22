@@ -3,35 +3,35 @@
   "k": 5,
   "resultados": [
     {
-      "documento": "ley_27551.txt",
-      "pagina": 12,
-      "score_rrf": 0.032266,
-      "extracto": "falta de acuerdo, según el índice de precios al consumidor publicado por el INDEC. Artículo 4°: El depósito en garantía no podrá exceder el equivalente a un (1) mes de alquiler. El"
-    },
-    {
-      "documento": "glosario_clausulas.txt",
-      "pagina": 3,
-      "score_rrf": 0.032002,
-      "extracto": "Cláusula de comisión inmobiliaria: Establece quién paga la comisión de la inmobiliaria. Generalmente es del propietario. Observación: Cualquier cláusula que establezca que el inqui"
-    },
-    {
-      "documento": "guia_inquilino.txt",
-      "pagina": 2,
-      "score_rrf": 0.031778,
-      "extracto": "4. ¿Puedo descontar el depósito del último mes de alquiler? NO. Está expresamente prohibido deducir el depósito en garantía del último mes de alquiler. El depósito es una garantía,"
-    },
-    {
-      "documento": "contrato_modelo.txt",
-      "pagina": 2,
-      "score_rrf": 0.031754,
-      "extracto": "CLÁUSULA CUARTA - PRECIO Y FORMA DE PAGO El alquiler mensual es de $[monto], pagadero en los primeros cinco (5) días de cada mes. El ajuste se realizará cada seis (6) meses conform"
+      "documento": "contratos/contrato_003.txt",
+      "pagina": 1,
+      "score_rrf": 0.031514,
+      "extracto": "CONTRATO DE LOCACIÓN DE VIVIENDA PARTES: El propietario (locador) y el inquilino identificado como inquilino_003 celebran el presente contrato de locación de vivienda sobre el inmu"
     },
     {
       "documento": "glosario_clausulas.txt",
       "pagina": 1,
-      "score_rrf": 0.030777,
-      "extracto": "GLOSARIO DE CLÁUSULAS INMOBILIARIAS Definiciones y observaciones sobre cláusulas habituales en contratos de alquiler Depósito en garantía: Suma de dinero entregada al inicio del co"
+      "score_rrf": 0.031281,
+      "extracto": "GLOSARIO DE CLÁUSULAS DE LOCACIÓN Definiciones y observaciones según el CCyC vigente 2026 (arts. 1187 a 1226) Depósito en garantía: suma entregada al inicio como garantía. El art. "
+    },
+    {
+      "documento": "contrato_modelo.txt",
+      "pagina": 2,
+      "score_rrf": 0.030886,
+      "extracto": "CLÁUSULA CUARTA - PRECIO Y AJUSTE El alquiler mensual es de $[monto], pagadero dentro de los primeros cinco días de cada mes. Las partes podrán pactar ajustes con la periodicidad y"
+    },
+    {
+      "documento": "contratos/contrato_005.txt",
+      "pagina": 1,
+      "score_rrf": 0.030798,
+      "extracto": "CONTRATO DE LOCACIÓN DE VIVIENDA PARTES: El propietario (locador) y el inquilino identificado como inquilino_005 celebran el presente contrato de locación de vivienda sobre el inmu"
+    },
+    {
+      "documento": "contratos/contrato_002.txt",
+      "pagina": 1,
+      "score_rrf": 0.030331,
+      "extracto": "CONTRATO DE LOCACIÓN DE VIVIENDA PARTES: El propietario (locador) y el inquilino identificado como inquilino_002 celebran el presente contrato de locación de vivienda sobre el inmu"
     }
   ],
-  "nota": "Resultados reales del retriever híbrido (FAISS + BM25 + RRF). La síntesis con cita en texto queda pendiente por cuota del LLM (ver README)."
+  "nota": "Resultados reales del retriever híbrido (FAISS + BM25 + RRF) sobre el corpus 2026. La síntesis con cita en texto queda pendiente por cuota del LLM (ver README)."
 }

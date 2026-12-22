@@ -13,16 +13,17 @@ Esta sección distingue lo verificado de lo que quedó bloqueado por el entorno.
 | Ítem | Estado | Evidencia |
 |---|---|---|
 | Código, arquitectura hexagonal, API, MCP, agente | Implementado | `src/asesor_alquileres/`, `tests/` |
-| Tests, lint y tipos | **En verde localmente**: 126 passed, `ruff` y `mypy` sin errores | `pytest`, `ruff check src tests scripts`, `mypy src` |
-| Corpus e índice reales | 5 documentos, 15 páginas, 16 chunks, dim 384 | `data/documentos/`, `data/index/meta.json` |
-| RAG — recuperación y citas | **Medido real** (sin LLM): Hit@5=1.0000, MRR=0.8796, F1 citas=0.4656 | `tests/eval/golden_results.jsonl` (`modo=recuperacion`) |
+| Tests, lint y tipos | **En verde localmente**: 130 passed, `ruff` y `mypy` sin errores | `pytest`, `ruff check src tests scripts`, `mypy src` |
+| Datos estructurados | 10 inmuebles y 5 contratos derivados de `.txt` versionados (importador idempotente; SQLite reconstruible) | `data/estructurado/catalogo_inmuebles.txt`, `data/documentos/contratos/`, `adapters/outbound/importador_txt.py` |
+| Corpus e índice reales | 11 documentos (6 base + 5 contratos), 29 páginas, 60 chunks, dim 384 | `data/documentos/`, `data/index/meta.json` |
+| RAG — recuperación y citas | **Medido real** (sin LLM): Hit@5=1.0000, MRR=0.9706, F1 citas=0.5114 | `tests/eval/golden_results.jsonl` (`modo=recuperacion`) |
 | RAG — respuesta generada por LLM y modo `completo` | **Bloqueado por cuota del proveedor** (ver abajo) | Pendiente de cupo/créditos |
-| Costos (deterministas, sin LLM) | **2/2 correctos**, F1=1.0 | `tests/eval/golden_results.jsonl` |
+| Costos (deterministas, sin LLM) | **3/3 correctos**, F1=1.0 | `tests/eval/golden_results.jsonl` |
 | Comparación densa vs BM25 vs híbrida | **Medida real** con código e índice reales | `docs/resultados/comparacion_retrievers.json` |
 | Smoke HTTP + MCP sin LLM | **Ejecutado real**: `/salud`, `/costo`, injection bloqueada, visita + aprobación + rechazo, MCP | `docs/resultados/smoke_sin_llm.json` |
 | Pregunta fuera del corpus | **Real y determinista** (gate denso, sin llamar al LLM) | `docs/resultados/fuera_corpus.json` |
 | Prompt injection y PII enmascarada | **Reales**, registrados en la traza | `data/trazas.jsonl` (eventos citados abajo) |
-| Docker | `docker compose config -q` OK; **no se pudo hacer `docker build`/`up`** porque el daemon no estaba disponible en este entorno | `Dockerfile`, `docker-compose.yml`, `docs/resultados/` |
+| Docker | **Verificado real** (Docker Desktop + WSL2): `docker build` OK, `docker compose up -d` con `init` y `api` healthy, `rag_cargado=true`, `/costo`=340000.0, `/consulta` fuera de corpus sin LLM y MCP `initialize` OK; contenedor como UID 1000 | `Dockerfile`, `docker-compose.yml`, `docs/resultados/docker_smoke.json` |
 | CI en GitHub Actions | Workflow definido (lint + tipos + tests + build/compose smoke); **aún no ejecutado en GitHub** porque falta configurar el remoto | `.github/workflows/ci.yml` |
 | Repositorio remoto | **Pendiente**: los commits son locales en la rama `main`; el usuario debe agregar `origin` y hacer push | — |
 
@@ -33,7 +34,7 @@ Esta sección distingue lo verificado de lo que quedó bloqueado por el entorno.
 ## 1. Problema, usuarios y alcance
 
 ### Contexto
-En Argentina, inquilinos y pequeñas inmobiliarias manejan información repartida entre la Ley 27.551, contratos modelo, reglamentos de expensas y planillas con montos. Responder "¿quién paga las expensas extraordinarias?", "¿cuánto sale realmente este departamento por mes?" o "¿esta cláusula es válida?" requiere cruzar texto normativo con datos concretos, y agendar una visita sin confirmación humana puede generar errores operativos.
+En Argentina, inquilinos y pequeñas inmobiliarias manejan información repartida entre el Código Civil y Comercial vigente en 2026 (arts. 1187 a 1226, con las modificaciones de la Ley 27.737 y el DNU 70/2023, más el art. 1222 de la Ley 27.831), contratos modelo, reglamentos de expensas y planillas con montos. Responder "¿quién paga las expensas extraordinarias?", "¿cuánto sale realmente este departamento por mes?" o "¿esta cláusula es válida?" requiere cruzar texto normativo con datos concretos, y agendar una visita sin confirmación humana puede generar errores operativos.
 
 ### Usuarios
 - **Inquilinos:** entender derechos y obligaciones, estimar el costo mensual real y pedir visitas.
@@ -41,9 +42,9 @@ En Argentina, inquilinos y pequeñas inmobiliarias manejan información repartid
 - **Corredores:** aprobar o rechazar visitas antes de que queden confirmadas.
 
 ### Casos de uso (con pregunta de ejemplo)
-1. **Consulta documental con citas (RAG):** "¿Puedo deducir el depósito en garantía del último mes de alquiler?" → recupera fragmentos y debe responder citando `[Documento, p. X]`; si no hay evidencia en el corpus, responde que no encontró información.
-2. **Cálculo de costo mensual:** "¿Cuánto sale por mes el inmueble_001?" → alquiler $250.000 + expensas $45.000 + impuestos $30.000 + comisión amortizada $15.000 = **$340.000**.
-3. **Verificación de cláusula:** "¿Es válida una cláusula que permite descontar el depósito del último mes de alquiler?" → `NO_APLICA` con explicación y citas (Ley 27.551, art. 5 / `ley_27551.txt`, p. 12).
+1. **Consulta documental con citas (RAG):** "¿Puedo deducir el depósito en garantía del último mes de alquiler?" → recupera fragmentos (art. 1196 CCyC, guía, glosario) y debe responder citando `[Documento, p. X]`; si no hay evidencia en el corpus, responde que no encontró información.
+2. **Cálculo de costo mensual del inquilino:** "¿Cuánto sale por mes el inmueble_001?" → alquiler $280.000 + expensas habituales $45.000 + comisión amortizada $15.000 (solo porque el contrato la pone a cargo del inquilino) = **$340.000**. Excluye el impuesto inmobiliario y las expensas extraordinarias (a cargo del propietario).
+3. **Verificación de cláusula:** "El inquilino paga todas las expensas extraordinarias del edificio" → `NO_APLICA`: solo pueden trasladarse las expensas derivadas de gastos habituales (art. 1209 CCyC). Otro caso del golden: "El inquilino puede rescindir el contrato sin pagar indemnización alguna" → `NO_APLICA`, porque el art. 1221 lo faculta a resolver pagando el 10% del saldo del canon locativo futuro.
 4. **Agendar visita con aprobación humana:** "Quiero visitar el inmueble_001 el 2030-02-04 a las 18:00" → crea la visita en `pendiente_aprobacion` y una solicitud; recién un humano la aprueba o rechaza con `POST /aprobar/{id_solicitud}` o `/rechazar/{id_solicitud}`.
 
 ### Qué NO hace (y por qué)
@@ -51,7 +52,7 @@ En Argentina, inquilinos y pequeñas inmobiliarias manejan información repartid
 - **No da asesoramiento legal vinculante:** las respuestas citan fuentes del corpus y deben verificarse; no reemplaza abogado ni escribano.
 - **No tiene interfaz gráfica ni streaming:** la consigna pide el código del backend FastAPI, sin UI ni streaming.
 - **No procesa PDFs/DOCX con OCR:** el corpus está en `.txt` con marcas `[[Pagina N]]`; digitalizar PDFs reales con OCR queda fuera.
-- **No usa datos personales reales:** los datos semilla son ficticios; las trazas enmascaran PII.
+- **No usa datos personales reales:** los datos estructurados (inmuebles y contratos) provienen de `.txt` versionados con identificadores ficticios; las trazas enmascaran PII.
 - **No tiene autenticación/roles ni multi-tenant:** el endpoint de aprobación pide `aprobado_por`, pero no valida identidad; en producción sería obligatorio.
 - **No sostiene diálogo multi-turno con anáforas:** el `thread_id` persiste el estado (checkpointer SQLite), pero el router y el retriever usan el mensaje actual; "¿y cada cuánto se ajusta?" no resuelve el referente por sí solo.
 - **No usa proveedores de embeddings pagos:** OpenRouter no ofrece endpoint de embeddings; se usan embeddings locales.
@@ -70,7 +71,7 @@ Diagrama propio en [`docs/arquitectura.png`](docs/arquitectura.png) (generado co
 |---|---|---|---|
 | `LLMPort` | Generar texto y embeddings | `OpenAILLM` (chat sobre OpenAI u OpenRouter con detección `sk-or-` y fallbacks) + `LocalEmbeddings` (fastembed/ONNX cuando el proveedor es OpenRouter) | FastAPI, MCP (indirecto), agente |
 | `RetrieverPort` | Búsqueda híbrida con citas | `FaissBm25Retriever` (FAISS `IndexFlatIP` + BM25Okapi + RRF + umbral denso) | FastAPI, MCP (indirecto), agente |
-| `RepositoryPort` | Inmuebles, contratos, visitas | `SqliteRepository` | FastAPI, MCP, agente |
+| `RepositoryPort` | Inmuebles, contratos, visitas | `SqliteRepository` (alimentado desde `.txt` por `adapters/outbound/importador_txt.py`) | FastAPI, MCP, agente |
 | `ApprovalPort` | Solicitudes de aprobación humana | `SqliteRepository` (implementa ambos puertos) | FastAPI, MCP, agente |
 | `TracerPort` | Latencias, tokens, costos, metadata | `Tracer` (JSONL local con PII enmascarada) | Todos los casos de uso y adaptadores |
 
@@ -93,35 +94,44 @@ tfi-ai-engineering/
 │       ├── ejemplo_recuperacion.json
 │       └── fuera_corpus.json
 ├── data/
-│   ├── documentos/                  # 5 .txt con marcas [[Pagina N]] (15 páginas)
-│   └── golden_set.jsonl             # 20 ítems
+│   ├── documentos/                  # 11 .txt con marcas [[Pagina N]] (29 páginas):
+│   │   ├── ccyc_locaciones.txt      # arts. 1187–1226 CCyC vigente 2026
+│   │   ├── ley_27737.txt            # modificación art. 1201
+│   │   ├── guia_inquilino.txt  glosario_clausulas.txt  reglamento_expensas.txt
+│   │   ├── contrato_modelo.txt
+│   │   └── contratos/contrato_001.txt … contrato_005.txt
+│   ├── estructurado/catalogo_inmuebles.txt   # 10 inmuebles clave: valor
+│   └── golden_set.jsonl             # 20 ítems (15 rag, 3 costo, 2 clausula)
 │   # ignorados por git (se generan): datos.db, index/, checkpoints.db,
 │   # fastembed_cache/, trazas.jsonl
 ├── scripts/
-│   ├── indexar.py                   # construye índice FAISS + BM25
-│   ├── seed_db.py                   # (re)siembra SQLite
-│   ├── inicializar.py               # arranque: siembra + índice si faltan
+│   ├── indexar.py                   # construye índice FAISS + BM25 (recursivo)
+│   ├── importar_datos.py            # (re)sincroniza SQLite desde los .txt
+│   ├── inicializar.py               # arranque: importa .txt + índice si faltan
 │   ├── comparar_retrievers.py       # densa vs BM25 vs híbrida
 │   └── analizar_trazas.py           # agrega data/trazas.jsonl
 ├── src/asesor_alquileres/
-│   ├── domain/{models,errors}.py
+│   ├── rutas.py
+│   ├── domain/{models,errors,reglas}.py
 │   ├── application/
-│   │   ├── pii.py  seguridad.py
+│   │   ├── pii.py  seguridad.py  costos.py  tracer_nulo.py
 │   │   ├── ports/{llm,retriever,repository,approval,tracer}_port.py
 │   │   └── use_cases/
 │   │       ├── responder_consulta.py  calcular_costo_alquiler.py
 │   │       ├── verificar_clausula.py  agendar_visita.py  resolver_aprobacion.py
+│   │       ├── contenedor.py  resultados.py  prompts.py
 │   │       └── agent/{state,nodes,routes,grafo,servicio}.py
 │   ├── adapters/
-│   │   ├── inbound/api/{main,routes,schemas}.py  inbound/mcp_server.py
+│   │   ├── inbound/api/{main,routes,schemas}.py  inbound/esquemas.py
+│   │   ├── inbound/mcp_server.py
 │   │   └── outbound/{openai_llm,local_embeddings,faiss_bm25_retriever,
-│   │                  sqlite_repository,seed_data,tracer}.py
+│   │                  sqlite_repository,importador_txt,tracer}.py
 │   └── config.py                    # composition root
 ├── tests/
-│   ├── conftest.py  fakes.py
+│   ├── conftest.py  fakes.py  utilidades.py
 │   ├── unit/ (domain, ports, use_cases, seguridad, retriever, agent, llm_adapter, indexacion)
 │   ├── integration/ (api, mcp, sqlite_repository, agent_persistencia)
-│   └── eval/ (run_golden.py, golden_results.jsonl)
+│   └── eval/ (run_golden.py, metricas.py, golden_results.jsonl)
 └── CONSIGNA.md  TFI_AI_Engineering_Consigna.pdf
 ```
 
@@ -142,31 +152,34 @@ tfi-ai-engineering/
 ### Opción A: Docker Compose
 ```bash
 cp .env.example .env          # editar OPENAI_API_KEY (sin claves en el repo)
-docker compose up -d --build  # init: siembra DB + construye índice; api: FastAPI en :8000
+docker compose up -d --build  # init: importa .txt a SQLite + construye índice; api: FastAPI en :8000
 curl http://localhost:8000/salud
 ```
 - Servicios: `init` (corre `scripts/inicializar.py` y debe terminar OK), `api` (puerto 8000, healthcheck `/salud`, depende de `init`) y `mcp` (perfil opcional, stdio).
-- La primera vez `init` construye el índice (16 chunks, requiere el modelo de embeddings). La API precarga el embedder al arrancar: el primer arranque puede tardar ~1–2 min; el healthcheck tiene `start_period: 90s`.
-- Servidor MCP: `docker compose --profile mcp run --rm mcp`.
-- Este entorno no tenía daemon Docker, por lo que no se pudo ejecutar el build/up aquí; `docker compose config -q` validó sintaxis y el CI lo ejecuta en GitHub.
+- La primera vez `init` importa los `.txt` versionados a `data/datos.db` y construye el índice (11 documentos, 29 páginas, 60 chunks; requiere el modelo de embeddings). Si el corpus o el modelo de embeddings cambian, la huella SHA-256 en `data/index/meta.json` detecta el índice desactualizado y lo reconstruye. La API precarga el embedder al arrancar: el primer arranque puede tardar ~1–2 min; el healthcheck tiene `start_period: 90s`.
+- La imagen instala `libgomp1` (necesario para `fastembed`/FAISS) y corre como usuario no root `app` con UID/GID 1000 (configurable con `APP_UID`/`APP_GID`) para que `./data` siga siendo escribible desde el host.
+- Servidor MCP: `docker compose --profile mcp run --rm -T mcp`.
+- **Verificado real** en Docker Desktop sobre WSL2: build, `init` (reconstruyó el índice por huella), API healthy con `rag_cargado=true`, `/costo`=340000.0, `/consulta` fuera de corpus sin LLM y MCP `initialize`. Evidencia en `docs/resultados/docker_smoke.json`.
 
 ### Opción B: local
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env          # editar OPENAI_API_KEY
-python scripts/inicializar.py # siembra data/datos.db y construye data/index/ si faltan
+python scripts/inicializar.py # importa data/*.txt a data/datos.db y construye data/index/ si faltan
 uvicorn asesor_alquileres.adapters.inbound.api.main:app --port 8000
 # MCP por stdio en otra terminal:
 python -m asesor_alquileres.adapters.inbound.mcp_server
+# Re-sincronizar SQLite desde los .txt sin tocar visitas/solicitudes:
+python scripts/importar_datos.py
 ```
 
 ### Variables de entorno (`.env.example`)
-`OPENAI_API_KEY`; opcionales `OPENAI_BASE_URL`, `LLM_MODEL`, `LLM_FALLBACK_MODELS`, `EMBEDDING_MODEL`, `DB_PATH`, `FASTEMBED_CACHE_DIR`, `TRAZAS_HABILITADAS`. Si la clave empieza con `sk-or-`, el adaptador usa `https://openrouter.ai/api/v1` automáticamente, modelo gratuito por defecto `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, fallbacks gratuitos y embeddings locales. Con OpenAI directo (`OPENAI_BASE_URL` + clave `sk-...`) usa `gpt-4o-mini` y `text-embedding-3-small`. `LANGCHAIN_TRACING_V2`/`LANGSMITH_TRACING` quedan en `false`: la trazabilidad es local.
+`OPENAI_API_KEY`; opcionales `OPENAI_BASE_URL`, `LLM_MODEL`, `LLM_FALLBACK_MODELS`, `EMBEDDING_MODEL`, `DB_PATH`, `INDEX_DIR`, `CHECKPOINTS_PATH`, `TRAZAS_PATH`, `DATOS_DIR`, `PROYECTO_DIR`, `FASTEMBED_CACHE_DIR`, `TRAZAS_HABILITADAS`, `APP_UID`, `APP_GID`. Si la clave empieza con `sk-or-`, el adaptador usa `https://openrouter.ai/api/v1` automáticamente, modelo gratuito por defecto `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, fallbacks gratuitos y embeddings locales. Con OpenAI directo (`OPENAI_BASE_URL` + clave `sk-...`) usa `gpt-4o-mini` y `text-embedding-3-small`. `LANGCHAIN_TRACING_V2`/`LANGSMITH_TRACING` quedan en `false`: la trazabilidad es local.
 
 ### Pruebas, evaluación y análisis
 ```bash
-# Calidad (sin red): 126 tests, lint y tipos
+# Calidad (sin red): 130 tests, lint y tipos
 .venv/bin/python -m pytest tests/unit tests/integration -q
 .venv/bin/ruff check src tests scripts
 .venv/bin/mypy src
@@ -191,11 +204,12 @@ curl -s http://localhost:8000/salud
 
 curl -s -X POST http://localhost:8000/costo -H 'Content-Type: application/json' \
   -d '{"inmueble_id":"inmueble_001"}'
-# {"alquiler":250000.0,"expensas":45000.0,"impuestos":30000.0,
+# {"alquiler":280000.0,"expensas":45000.0,
 #  "comision_amortizada":15000.0,"total":340000.0,
-#  "detalle":"Alquiler: $250,000.00 + Expensas: $45,000.00 + Impuestos (anual/12): $30,000.00
+#  "detalle":"Alquiler: $280,000.00 + Expensas habituales: $45,000.00
 #             + Comisión amortizada (única/12): $15,000.00 = Total: $340,000.00"}
 ```
+El cálculo devuelve el **costo mensual del inquilino**: alquiler + expensas habituales + comisión inmobiliaria única/12 solo si el contrato la pone a cargo del inquilino. El impuesto inmobiliario y las expensas extraordinarias no integran el costo (están a cargo del propietario). Para `inmueble_002` (comisión a cargo del propietario) el total es $210.000.
 Errores: inmueble inexistente → `404`; `inmueble_id` vacío → `422` de Pydantic; inmueble no disponible al agendar → `400`.
 
 ### Agendar visita, aprobar y rechazar (real)
@@ -246,11 +260,11 @@ La síntesis en texto depende del LLM y no pudo ejecutarse por la cuota. Lo que 
 
 | Orden | Cita recuperada | Extracto |
 |---|---|---|
-| 1 | `[ley_27551.txt, p. 12]` | "Artículo 4°: El depósito en garantía no podrá exceder el equivalente a un (1) mes de alquiler…" |
-| 2 | `[glosario_clausulas.txt, p. 3]` | Cláusula de comisión inmobiliaria (resultado ruido del top-5) |
-| 3 | `[guia_inquilino.txt, p. 2]` | "4. ¿Puedo descontar el depósito del último mes de alquiler? NO. Está expresamente prohibido…" |
-| 4 | `[contrato_modelo.txt, p. 2]` | Cláusula cuarta, precio y forma de pago (resultado ruido del top-5) |
-| 5 | `[glosario_clausulas.txt, p. 1]` | "Depósito en garantía: suma de dinero entregada al inicio del contrato…" |
+| 1 | `[contratos/contrato_003.txt, p. 1]` | Ficha y partes del contrato (resultado ruido del top-5) |
+| 2 | `[glosario_clausulas.txt, p. 1]` | "Depósito en garantía: suma entregada al inicio como garantía. El art. 1196…" |
+| 3 | `[contrato_modelo.txt, p. 2]` | Cláusula cuarta, precio y ajuste (resultado ruido del top-5) |
+| 4 | `[contratos/contrato_005.txt, p. 1]` | Ficha y partes del contrato (resultado ruido del top-5) |
+| 5 | `[contratos/contrato_002.txt, p. 1]` | Ficha y partes del contrato (resultado ruido del top-5) |
 
 Los prompts de `/consulta`, `VerificarClausula` y `nodo_responder` exigen responder solo con el contexto y citar `[Documento, p. X]`. El contrato de salida de `/consulta` es `{respuesta, citas: [{documento, pagina}], documentos}`. Cuando haya cupo, el ejemplo real de respuesta se obtiene con el `curl` anterior; no se incluye una respuesta inventada.
 
@@ -269,21 +283,23 @@ Evidencia reproducible en `docs/resultados/fuera_corpus.json`: el retriever devu
 ## 5. RAG: corpus, chunking, búsqueda y comparación
 
 ### Corpus
-| Documento (`data/documentos/`) | Páginas | Palabras | Tema |
+| Documento (`data/documentos/`) | Páginas | Palabras (archivo) | Tema |
 |---|---:|---:|---|
-| `ley_27551.txt` | 4 (p. 12–15) | 541 | Ley de Alquileres 27.551 (arts. 4–16) |
-| `contrato_modelo.txt` | 3 | 399 | Contrato modelo de alquiler urbano |
-| `guia_inquilino.txt` | 3 | 334 | Preguntas frecuentes del inquilino |
-| `glosario_clausulas.txt` | 3 | 203 | Glosario de cláusulas y observaciones |
-| `reglamento_expensas.txt` | 2 | 158 | Expensas ordinarias y extraordinarias |
-| **Total** | **15** | **1.635** | **5 documentos, 16 chunks** |
+| `ccyc_locaciones.txt` | 7 | 2.861 | CCyC vigente 2026: locación (arts. 1187–1226, sin los derogados 1202, 1204, 1204 bis y 1221 bis) |
+| `ley_27737.txt` | 1 | 339 | Ley 27.737: modificación del art. 1201 (conservación y reparaciones) |
+| `guia_inquilino.txt` | 3 | 757 | Preguntas frecuentes del inquilino (ajuste, rescisión, depósito, desalojo) |
+| `glosario_clausulas.txt` | 3 | 490 | Glosario de cláusulas y observaciones según el CCyC 2026 |
+| `reglamento_expensas.txt` | 2 | 270 | Expensas habituales (ordinarias/extraordinarias) y no habituales |
+| `contrato_modelo.txt` | 3 | 530 | Contrato modelo de alquiler urbano con cláusulas y citas de artículos |
+| `contratos/contrato_001…005.txt` | 10 (2 c/u) | 1.581 | 5 contratos con ficha clave: valor y cláusulas (comisión y expensas según contrato) |
+| **Total** | **29** | **6.828** | **11 documentos, 60 chunks** |
 
-Las páginas se marcan con `[[Pagina N]]`; el chunking se hace **dentro de cada página** para que la cita documento+página sea exacta.
+Las páginas se marcan con `[[Pagina N]]`; el chunking se hace **dentro de cada página** para que la cita documento+página sea exacta. Solo `data/documentos/**/*.txt` se indexa (recursivo): los contratos aportan también contexto al RAG. Los datos estructurados (`data/estructurado/catalogo_inmuebles.txt` y la cabecera clave: valor previa a `[[Pagina 1]]` de cada contrato) se importan a SQLite con `scripts/importar_datos.py`; SQLite es un derivado reconstruible y el importador no toca `visitas` ni `solicitudes_aprobacion`.
 
 ### Chunking y k: por qué 150 palabras / 30 de solape / k=5
-- **150 palabras, solape 30:** las páginas son cortas (promedio 109 palabras) y las cláusulas/artículos son específicos. Chunks de 150 palabras capturan una idea completa sin partirla, el solape 30 evita perder frases en el borde y mantienen el corpus en 16 chunks, lo que hace el índice pequeño y rápido y permite recuperar casi todo el contexto relevante con k=5. Chunks de 500 tokens (como sugería el diseño inicial) diluirían la señal de BM25 y superarían el tamaño de muchas páginas.
-- **k=5:** con 16 chunks, 5 resultados cubren ~31% del corpus; las respuestas del golden suelen requerir 2 fuentes (`ley_27551.txt` + guía/contrato/glosario), y k=5 da margen de recall sin inflar el prompt. Contrapartida real: la precisión de citas es baja (~0.33) porque la API devuelve como citas los 5 resultados, incluyendo ruido (ver tabla siguiente). Una mejora futura es citar solo los fragmentos usados por la respuesta o aplicar un umbral más alto para las citas.
-- **Umbral denso 0.40:** calibrado con las 18 preguntas relevantes del golden (similitud coseno mínima del mejor chunk = 0.541) y 7 preguntas fuera del dominio (máximo = 0.262). Si el mejor chunk denso no supera 0.40, no hay evidencia y se devuelve vacío. Es una calibración sobre un corpus chico, no una garantía general.
+- **150 palabras, solape 30:** las páginas son cortas (promedio ~235 palabras por archivo, 29 páginas) y las cláusulas/artículos son específicos. Chunks de 150 palabras capturan una idea completa sin partirla, el solape 30 evita perder frases en el borde y dejan el corpus en 60 chunks, con un índice pequeño y rápido para recuperar el contexto relevante con k=5. Chunks de 500 tokens diluirían la señal de BM25 y superarían el tamaño de muchas páginas.
+- **k=5:** con 60 chunks, 5 resultados cubren ~8% del corpus; las respuestas del golden suelen requerir varias fuentes (`ccyc_locaciones.txt` + guía/contrato/glosario), y k=5 da margen de recall sin inflar el prompt. Contrapartida real: la precisión de citas es moderada (~0.44) porque la API devuelve como citas los 5 resultados, incluyendo ruido (ver tabla siguiente). Una mejora futura es citar solo los fragmentos usados por la respuesta o aplicar un umbral más alto para las citas.
+- **Umbral denso 0.40:** calibrado con las 17 preguntas con citas del golden (similitud coseno mínima del mejor chunk = 0.6118) y 10 preguntas fuera del dominio (máximo = 0.2738). Si el mejor chunk denso no supera 0.40, no hay evidencia y se devuelve vacío. Es una calibración sobre un corpus chico, no una garantía general.
 
 ### Búsqueda híbrida
 - **Densa:** `LocalEmbeddings` (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dims, ONNX vía fastembed) + FAISS `IndexFlatIP` sobre vectores normalizados L2 (similitud coseno).
@@ -293,18 +309,17 @@ Las páginas se marcan con `[[Pagina N]]`; el chunking se hace **dentro de cada 
 - **Endpoint de comparación:** `buscar_denso`, `buscar_bm25` y `buscar` están separados en `FaissBm25Retriever` para medir cada variante (el gate de umbral se aplica en `buscar`, no en los rankings crudos).
 
 ### Caso comparado: densa sola vs híbrida (y BM25)
-Corrida real con `scripts/comparar_retrievers.py` (k=5, 18 preguntas con citas esperadas: 16 `rag` + 2 `clausula`), salida completa en `docs/resultados/comparacion_retrievers.json`:
+Corrida real con `scripts/comparar_retrievers.py` (k=5, 17 preguntas con citas esperadas: 15 `rag` + 2 `clausula`), salida completa en `docs/resultados/comparacion_retrievers.json`:
 
 | Método | Hit@5 | MRR | Precisión citas | Recall citas | F1 citas | Latencia promedio (esta corrida) |
 |---|---:|---:|---:|---:|---:|---:|
-| Densa (FAISS) | 1.0000 | 0.7963 | 0.3333 | 0.8333 | 0.4762 | 382.80 ms |
-| BM25 | 1.0000 | 0.8056 | 0.3194 | 0.7778 | 0.4524 | 2.84 ms |
-| **Híbrida (RRF)** | **1.0000** | **0.8796** | 0.3278 | 0.8056 | **0.4656** | 85.29 ms |
+| Densa (FAISS) | 1.0000 | 0.7941 | 0.4000 | 0.5441 | 0.4528 | 68.97 ms |
+| BM25 | 1.0000 | 0.9216 | 0.4990 | 0.6422 | 0.5519 | 2.04 ms |
+| **Híbrida (RRF)** | **1.0000** | **0.9706** | 0.4441 | 0.6225 | **0.5114** | 51.44 ms |
 
 Lectura:
-- **Elegida: híbrida RRF.** Mejor MRR (0.8796 vs 0.7963 densa / 0.8056 BM25): combina coincidencias semánticas de la densa con términos exactos de BM25 ("depósito", "último mes", "expensas extraordinarias"). En las 2 preguntas de cláusula, BM25 cae a MRR 0.6667 mientras híbrida y densa dan 1.0.
-- BM25 es ~30–135× más rápido porque no calcula embeddings por consulta, pero es más débil en paráfrasis; densa sola mejora semántica pero tiene peor MRR que híbrida y paga la latencia del embedding local.
-- Hit@5 = 1.0 en los tres métodos porque el corpus es pequeño (16 chunks) y k=5 es amplio; la diferencia está en el orden (MRR) y en qué citas recupera.
+- **Elegida: híbrida RRF.** Mejor MRR (0.9706 vs 0.9216 BM25 / 0.7941 densa): combina coincidencias semánticas de la densa con términos exactos de BM25 ("depósito", "último mes", "expensas extraordinarias"). En esta corrida BM25 obtiene mejor F1 de citas (0.5519) y es ~25× más rápido que la híbrida porque no calcula embeddings por consulta, pero queda detrás en MRR; la densa sola es la más débil en orden y paga la latencia del embedding local.
+- Hit@5 = 1.0 en los tres métodos porque el corpus es chico (60 chunks) y k=5 es amplio; la diferencia está en el orden (MRR) y en qué citas recupera.
 - **Limitación honesta:** la latencia promedio de esta corrida está afectada por la carga en frío del modelo ONNX (ver sección 7); no es un benchmark estable. Además, las métricas se midieron sobre el mismo golden usado para calibrar el umbral: son evidencia de funcionamiento, no una evaluación ciega a gran escala.
 
 ---
@@ -314,12 +329,12 @@ Lectura:
 ### Tabla de herramientas
 | Herramienta | Qué hace | Entrada validada | Salida | Errores | ¿Escribe? / aprobación |
 |---|---|---|---|---|---|
-| `calcular_costo` (`CalcularCostoAlquiler`) | Costo mensual total de un inmueble | `inmueble_id` (Pydantic `min_length=1`; debe existir en SQLite) | `CostoMensual` con `alquiler`, `expensas`, `impuestos`, `comision_amortizada`, `total`, `detalle` | 422 Pydantic si falta; 400 si inválido; 404 `InmuebleNoEncontrado` | No (lectura) |
+| `calcular_costo` (`CalcularCostoAlquiler`) | Costo mensual del inquilino de un inmueble | `inmueble_id` (Pydantic `min_length=1`; debe existir en SQLite) | `CostoMensual` con `alquiler`, `expensas`, `comision_amortizada`, `total`, `detalle` | 422 Pydantic si falta; 400 si inválido; 404 `InmuebleNoEncontrado` | No (lectura) |
 | `verificar_clausula` (`VerificarClausula`) | Evalúa una cláusula contra contrato y corpus | `contrato_id`, `texto_clausula` (`min_length=1`); contrato existente | `aplica` (`true`/`false`/`null`), `explicacion`, `citas` | 404 `ContratoNoEncontrado`; 422 `ClausulaNoAplicable`; injection bloqueada | No (lectura) |
 | `agendar_visita` (`AgendarVisita`, también MCP) | Registra visita y solicitud de confirmación humana | `inmueble_id`, `solicitante_id`, `fecha_propuesta` ISO futura; inmueble existente y `disponible=True` | Visita `pendiente_aprobacion` + `id_solicitud_aprobacion` | 400 fecha pasada / campos vacíos / no disponible; 404 inmueble; 409 al resolver dos veces | **Sí** (escritura); requiere `POST /aprobar/{id}` o `/rechazar/{id}` con `aprobado_por` |
 | `consultar_corpus` (`ResponderConsulta`, RAG) | Responde preguntas del corpus con citas | `pregunta` (`min_length=1`) | `respuesta`, `citas`, `documentos`; o mensaje de no encontrado sin LLM | Injection bloqueada; sin evidencia → no encontrado (sin error) | No (lectura) |
 
-Validación adicional: el MCP valida con `AgendarVisitaInput` (Pydantic) y revisa injection en `inmueble_id` y `solicitante_id`; los casos de uso aplican las reglas de dominio (fecha futura, disponibilidad, `aprobado_por` obligatorio, solicitud no resuelta). El agente extrae parámetros del mensaje con el LLM y los parámetros explícitos del request tienen prioridad.
+Validación adicional: el MCP valida con `VisitaRequest` (`adapters/inbound/esquemas.py`, Pydantic) y revisa injection en `inmueble_id` y `solicitante_id`; los casos de uso aplican las reglas de dominio (fecha futura, disponibilidad, `aprobado_por` obligatorio, solicitud no resuelta). El agente extrae parámetros del mensaje con el LLM y los parámetros explícitos del request tienen prioridad.
 
 ### Grafo LangGraph: estado, nodos y rutas condicionales
 ```mermaid
@@ -363,54 +378,55 @@ En la corrida real, el mismo flujo registra además `agente.router`, `agente.ret
 ## 7. Calidad, evaluación, trazas, costos y seguridad
 
 ### Tests y CI
-- **126 tests** en `tests/unit` (dominio, puertos, casos de uso, seguridad/PII, retriever, agente, adaptador LLM, indexación) y `tests/integration` (API FastAPI con `TestClient`, MCP con cliente en memoria, SQLite real en `tmp_path`, persistencia del agente). Sin red: `tests/fakes.py`, `monkeypatch` y `config.crear_use_cases()`; `conftest.py` desactiva LangSmith.
-- **Verificación local:** `pytest tests/unit tests/integration -q` → `126 passed`; `ruff check src tests scripts` OK; `mypy src` OK (39 archivos fuente).
-- **CI (`.github/workflows/ci.yml`):** en push/PR a `main`: job `calidad` (Python 3.12: ruff, mypy, pytest) y job `docker` (build de imagen; `docker compose up -d --build`; espera `/salud` hasta 180 s; valida `/costo` = 340000.0; logs y `docker compose down -v`). **Aún no se ejecutó en GitHub** porque no hay remoto configurado; localmente los pasos de calidad están en verde y `docker compose config -q` validó el compose.
+- **130 tests** en `tests/unit` (dominio, puertos, casos de uso, seguridad/PII, retriever, agente, adaptador LLM, indexación) y `tests/integration` (API FastAPI con `TestClient`, MCP con cliente en memoria, SQLite real en `tmp_path`, persistencia del agente). Sin red: se importan los `.txt` versionados a una SQLite temporal, el retriever FAISS+BM25 es real (con embeddings deterministas de `FakeLLM`, el único doble del LLM), el `Tracer` escribe a un JSONL temporal y `conftest.py` desactiva LangSmith.
+- **Verificación local:** `pytest tests/unit tests/integration -q` → `130 passed`; `ruff check src tests scripts` OK; `mypy src` OK.
+- **CI (`.github/workflows/ci.yml`):** en push/PR a `main`: job `calidad` (Python 3.12: ruff, mypy, pytest) y job `docker` (build de imagen; `docker compose up -d --build` con clave dummy `sk-or-...` para construir el índice con embeddings locales; espera `/salud` hasta 180 s; valida `rag_cargado=true`, `agente_listo=true`, `/costo` = 340000.0 y `/consulta` fuera de corpus sin LLM; logs y `docker compose down -v`). **Aún no se ejecutó en GitHub** porque no hay remoto configurado; localmente los pasos de calidad y el smoke Docker están en verde (`docs/resultados/docker_smoke.json`).
 
 ### Golden set: recuperación y respuesta por separado
-`data/golden_set.jsonl` tiene 20 ítems: 16 `rag`, 2 `costo`, 2 `clausula`. `tests/eval/run_golden.py --modo recuperacion` (ejecutado real; salida en `tests/eval/golden_results.jsonl`) mide recuperación y citas con el índice real y deja explícitamente `respuesta_evaluada: false` / `null` en los ítems que requieren LLM; los costos se evalúan siempre porque son deterministas.
+`data/golden_set.jsonl` tiene 20 ítems: 15 `rag`, 3 `costo`, 2 `clausula`. `tests/eval/run_golden.py --modo recuperacion` (ejecutado real; salida en `tests/eval/golden_results.jsonl`) mide recuperación y citas con el índice real y deja explícitamente `respuesta_evaluada: false` / `null` en los ítems que requieren LLM; los costos se evalúan siempre porque son deterministas.
 
-| Recuperación (n=18; 16 rag + 2 clausula) | Hit@5 | MRR | F1 citas |
+| Recuperación (n=17; 15 rag + 2 clausula) | Hit@5 | MRR | F1 citas |
 |---|---:|---:|---:|
-| `rag` (n=16) | 1.0000 | 0.8646 | 0.4702 |
-| `clausula` (n=2) | 1.0000 | 1.0000 | 0.4286 |
-| **Total recuperación (n=18)** | **1.0000** | **0.8796** | **0.4656** |
+| `rag` (n=15) | 1.0000 | 0.9667 | 0.4932 |
+| `clausula` (n=2) | 1.0000 | 1.0000 | 0.6477 |
+| **Total recuperación (n=17)** | **1.0000** | **0.9706** | **0.5114** |
 
 | Respuesta (n=20) | Ítems | Evaluados | F1 respuesta | Tasa correcta |
 |---|---:|---:|---:|---:|
-| `rag` | 16 | 0 | `null` (pendiente LLM) | `null` |
+| `rag` | 15 | 0 | `null` (pendiente LLM) | `null` |
 | `clausula` | 2 | 0 | `null` (pendiente LLM) | `null` |
-| `costo` | 2 | 2 | **1.0000** | **1.0000** |
-| **Total** | **20** | **2** | — | — |
+| `costo` | 3 | 3 | **1.0000** | **1.0000** |
+| **Total** | **20** | **3** | — | — |
 
 Las métricas de respuesta RAG/cláusula están en `null` a propósito: no se ejecutó el LLM y no se inventaron valores. `--modo completo` recalcula todo cuando haya cupo y reemplaza esos `null` por valores medidos. La evaluación de citas mide precisión/recall/F1 contra las citas esperadas (documento+página), no la corrección semántica del texto: para eso el `modo completo` evalúa F1 de tokens contra `respuesta_esperada` y deja además la respuesta obtenida en el JSONL para inspección.
 
 ### Trazabilidad y análisis de trazas
 - **Implementación:** `Tracer` escribe eventos JSONL en `data/trazas.jsonl` (ignorado por git), con lock de hilo. Cada paso: `timestamp`, `nombre`, `latencia_ms`, `tokens_entrada`, `tokens_salida`, `costo_usd`, `metadata`; las trazas de conversación agregan `tipo: "traza"`, `nombre: "conversacion"`, `pasos` y `metadata` (con `latencia_total_ms`). La PII se enmascara antes de escribir.
-- **Análisis real** (`python scripts/analizar_trazas.py`, 2026-12-21 ~19:22 UTC; `data/trazas.jsonl` con 335 eventos de smoke, golden en modo recuperación, comparación de retrievers y evidencia de fuera de corpus):
+- **Análisis real** (`python scripts/analizar_trazas.py`, snapshot 2026-12-22; `data/trazas.jsonl` acumula 743 eventos de smoke, golden en modo recuperación, comparación de retrievers, reindexación y evidencia de fuera de corpus):
 
 ```text
 === RESUMEN DE TRAZAS ===
-eventos=335 pasos=335 trazas=0 tokens_entrada=0 tokens_salida=0 costo_total_usd=0.0
+eventos=743 pasos=743 trazas=0 tokens_entrada=0 tokens_salida=0 costo_total_usd=0.0
 
 paso                                            n   prom_ms    p95_ms    max_ms  tok_in tok_out        usd
-embedding.local                               148   5679.92   44336.6 166974.15       0       0       0.0
-retriever.buscar                               76   1826.14     672.2 105979.84       0       0       0.0
-retriever.buscar_bm25                          36      1.53      2.35     14.74       0       0       0.0
-retriever.buscar_denso                         61     161.0    298.79   3447.78       0       0       0.0
+embedding.local                               362   2584.14    4685.8 166974.15       0       0       0.0
+retriever.buscar                              165   1039.52     672.2 105979.84       0       0       0.0
+retriever.buscar_bm25                          72      1.46      2.21     14.74       0       0       0.0
+retriever.buscar_denso                        124    229.97    261.62   8911.19       0       0       0.0
 seguridad.inyeccion_bloqueada                   3       0.0       0.0      0.0       0       0       0.0
 use_case.agendar_visita                         3     42.18     59.67     59.67       0       0       0.0
-use_case.calcular_costo                         5       2.6      5.81      5.81       0       0       0.0
+use_case.calcular_costo                        11      2.38      5.81      5.81       0       0       0.0
 use_case.resolver_aprobacion                    2     29.51      31.1      31.1       0       0       0.0
 use_case.responder_consulta.retriever           1    204.85    204.85    204.85       0       0       0.0
 
 2026-12-21: pasos=335 tokens=0 costo_usd=0.0
+2026-12-22: pasos=408 tokens=0 costo_usd=0.0
 Paso más lento: embedding.local (166974.15 ms)
 ```
 
-- **Qué pasos hizo el agente / flujos:** sin LLM, las trazas muestran el camino determinista y las herramientas: `use_case.calcular_costo` (~2.6 ms promedio), `use_case.agendar_visita` (~42 ms, incluye escrituras SQLite), `use_case.resolver_aprobacion` (~29.5 ms), `retriever.buscar_bm25` (~1.5 ms) y los bloqueos de injection (0 ms). No hay eventos `llm.generar` ni traza `conversacion` en `data/trazas.jsonl` porque el LLM no pudo llamarse; `trazas=0` y `tokens=0` son la evidencia honesta de esa situación.
-- **Cuánto tardó y qué problema se encontró (mejora real):** el outlier de 166.974 ms en `embedding.local` y 105.980 ms en el primer `retriever.buscar` corresponde a la carga en frío del modelo ONNX/fastembed en un proceso nuevo (el p95 de `embedding.local` es 44 s y hubo 11 llamadas >1 s sobre 148, repartidas en los distintos arranques). Mitigaciones ya aplicadas: caché local en `data/fastembed_cache/`, carga con `local_files_only=True`, `precalentar()` en `config.inicializar()` y `llm.precalentar()` antes de evaluar. Después del calentamiento, la mediana de `embedding.local` es ~69 ms y los pasos de embedding rápidos rondan decenas de ms. Mejora futura: hornear la caché del modelo en la imagen Docker o levantar el embedder en un hilo de arranque para no bloquear `/salud`.
-- **Costo:** en esta corrida el costo es 0 USD y 0 tokens porque solo se ejecutaron embeddings locales (sin costo) y herramientas; no hubo llamadas al LLM. **Control de costos configurado:** `max_tokens=2000` por llamada, `top-k=5` fijo, temperatura 0/0.2, router y síntesis con el mismo modelo gratuito por defecto, fallbacks solo ante error, herramientas deterministas que no gastan tokens y embeddings locales. El adaptador `OpenAILLM` registra `tokens_entrada`, `tokens_salida`, latencia y `costo_usd` por llamada; `PRECIOS_POR_1000` solo conoce tarifas de `gpt-4o-mini` y `gpt-4.1-mini` (los `:free` de OpenRouter cuestan 0 USD; modelos desconocidos se registran con costo 0). Cuando se ejecute el modo completo, `analizar_trazas.py` mostrará el costo real por llamada.
+- **Qué pasos hizo el agente / flujos:** sin LLM, las trazas muestran el camino determinista y las herramientas: `use_case.calcular_costo` (~2.4 ms promedio), `use_case.agendar_visita` (~42 ms, incluye escrituras SQLite), `use_case.resolver_aprobacion` (~29.5 ms), `retriever.buscar_bm25` (~1.5 ms) y los bloqueos de injection (0 ms). No hay eventos `llm.generar` ni traza `conversacion` en `data/trazas.jsonl` porque el LLM no pudo llamarse; `trazas=0` y `tokens=0` son la evidencia honesta de esa situación.
+- **Cuánto tardó y qué problema se encontró (mejora real):** el outlier de 166.974 ms en `embedding.local` y 105.980 ms en el primer `retriever.buscar` corresponde a la carga en frío del modelo ONNX/fastembed en un proceso nuevo (el p95 de `embedding.local` es ~4,7 s por los distintos arranques de la evaluación). Mitigaciones ya aplicadas: caché local en `data/fastembed_cache/`, carga con `local_files_only=True`, `precalentar()` en `config.inicializar()` y `llm.precalentar()` antes de evaluar. Después del calentamiento, las llamadas de embedding rondan decenas de ms. Mejora futura: hornear la caché del modelo en la imagen Docker o levantar el embedder en un hilo de arranque para no bloquear `/salud`.
+- **Costo:** en esta corrida el costo es 0 USD y 0 tokens porque solo se ejecutaron embeddings locales (sin costo) y herramientas; no hubo llamadas al LLM. **Control de costos configurado:** `max_tokens=2000` por llamada, `top-k=5` fijo, temperatura 0/0.2, router y síntesis con el mismo modelo gratuito por defecto, fallbacks solo ante error, herramientas deterministas que no gastan tokens y embeddings locales. El adaptador `OpenAILLM` registra `tokens_entrada`, `tokens_salida`, latencia y `costo_usd` por llamada; `application/costos.py` define `PRECIOS_LLM_POR_1000` y `PRECIOS_EMBEDDING_POR_1000`, que solo conocen tarifas de `gpt-4o-mini`, `gpt-4.1-mini` y `text-embedding-3-small` (los `:free` de OpenRouter cuestan 0 USD; modelos desconocidos se registran con costo 0). Cuando se ejecute el modo completo, `analizar_trazas.py` mostrará el costo real por llamada.
 - **Segunda mejora encontrada al mirar las trazas y probar el retriever:** para preguntas fuera del corpus el híbrido devolvía 5 chunks irrelevantes con scores RRF ~0.032 (casi iguales a los relevantes) y dependía solo del prompt para decir "no sé". Se agregó el gate de umbral denso 0.40: ahora devuelve vacío, responde sin LLM y registra `sin_evidencia: true` (evento real: `retriever.buscar`, `resultados: 0`, `sin_evidencia: true`, `umbral_denso: 0.4`).
 
 ### Defensa ante prompt injection
@@ -439,7 +455,7 @@ curl -s -X POST http://localhost:8000/agente -H 'Content-Type: application/json'
 # 3) Re-analizar trazas (ahora aparecerán llm.generar, agente.* y conversacion con tokens/costo)
 .venv/bin/python scripts/analizar_trazas.py
 ```
-Luego, en una máquina con Docker activo: `docker compose up -d --build` y verificar `/salud` y `/costo`. Para publicar:
+Docker ya quedó verificado localmente (`docker compose up -d --build` con `/salud`, `/costo`, `/consulta` fuera de corpus y MCP; ver `docs/resultados/docker_smoke.json`). Para publicar:
 ```bash
 git remote add origin <URL_DEL_REPO_GITHUB>
 git push -u origin main

@@ -1,18 +1,22 @@
 """Retriever híbrido: FAISS (densa) + BM25 con fusión Reciprocal Rank Fusion (RRF)."""
 
+import hashlib
 import json
 import os
 import pickle
 import re
 import time
+from collections.abc import Callable
 from typing import Any
 
 import faiss
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from asesor_alquileres.application.ports.llm_port import LLMPort
 from asesor_alquileres.application.ports.retriever_port import ResultadoBusqueda, RetrieverPort
 from asesor_alquileres.application.ports.tracer_port import TracerPort
+from asesor_alquileres.application.tracer_nulo import NullTracer
 
 
 def _tokenizar(texto: str) -> list[str]:
@@ -20,10 +24,19 @@ def _tokenizar(texto: str) -> list[str]:
     return re.findall(r"\w+", texto.lower())
 
 
+def huella_corpus(chunks: list[dict[str, Any]]) -> str:
+    """Hash estable de los chunks para detectar un corpus o modelo desactualizado."""
+    payload = json.dumps(
+        [(c["documento"], c["pagina"], c["contenido"]) for c in chunks],
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 class FaissBm25Retriever(RetrieverPort):
     def __init__(
         self,
-        llm,
+        llm: LLMPort,
         index_dir: str = "data/index",
         k: int = 5,
         rrf_k: int = 60,
@@ -35,15 +48,15 @@ class FaissBm25Retriever(RetrieverPort):
         self.k = k
         self.rrf_k = rrf_k
         # Similitud coseno mínima del mejor candidato denso para considerar que hay
-        # evidencia en el corpus (calibrado: golden >=0.54, preguntas fuera <=0.26).
+        # evidencia en el corpus (calibrado 2026: golden >=0.61, fuera <=0.27).
         self.umbral_denso = umbral_denso
-        self.tracer = tracer
-        self.chunks: list[dict] = []
+        self.tracer = tracer or NullTracer()
+        self.chunks: list[dict[str, Any]] = []
         self.index: Any = None
         self.bm25: Any = None
-        self.meta: dict = {}
+        self.meta: dict[str, Any] = {}
 
-    def indexar(self, chunks: list[dict]):
+    def indexar(self, chunks: list[dict[str, Any]]) -> None:
         """Construye el índice FAISS + BM25 a partir de chunks {contenido, documento, pagina}."""
         self.chunks = chunks
         if not chunks:
@@ -67,6 +80,7 @@ class FaissBm25Retriever(RetrieverPort):
             "dim": int(matriz.shape[1]),
             "cantidad_chunks": len(chunks),
             "modelo_embedding": getattr(self.llm, "modelo_embed", "desconocido"),
+            "huella_corpus": huella_corpus(chunks),
         }
 
     def esta_cargado(self) -> bool:
@@ -107,35 +121,37 @@ class FaissBm25Retriever(RetrieverPort):
             for idx, score in ranking
         ]
 
-    def buscar_denso(self, consulta: str, k: int = 5) -> list[ResultadoBusqueda]:
-        """Solo búsqueda densa (FAISS); se usa para comparar contra la híbrida."""
-        if not self.chunks or self.index is None:
+    def _buscar_con(
+        self,
+        consulta: str,
+        k: int,
+        ranking: Callable[[str, int], list[tuple[int, float]]],
+        nombre_traza: str,
+    ) -> list[ResultadoBusqueda]:
+        """Ejecuta una búsqueda con un ranking concreto y registra su traza."""
+        if not self.chunks:
             return []
         k = k or self.k
         t0 = time.perf_counter()
-        resultados = self._resultados(self._ranking_denso(consulta, k))
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "retriever.buscar_denso",
-                (time.perf_counter() - t0) * 1000,
-                metadata={"consulta": consulta, "k": k, "resultados": len(resultados)},
-            )
+        resultados = self._resultados(ranking(consulta, k))
+        self.tracer.registrar_paso(
+            nombre_traza,
+            (time.perf_counter() - t0) * 1000,
+            metadata={"consulta": consulta, "k": k, "resultados": len(resultados)},
+        )
         return resultados
+
+    def buscar_denso(self, consulta: str, k: int = 5) -> list[ResultadoBusqueda]:
+        """Solo búsqueda densa (FAISS); se usa para comparar contra la híbrida."""
+        return self._buscar_con(
+            consulta, k, self._ranking_denso, "retriever.buscar_denso"
+        )
 
     def buscar_bm25(self, consulta: str, k: int = 5) -> list[ResultadoBusqueda]:
         """Solo búsqueda léxica BM25; se usa para comparar contra la híbrida."""
-        if not self.chunks or self.bm25 is None:
-            return []
-        k = k or self.k
-        t0 = time.perf_counter()
-        resultados = self._resultados(self._ranking_bm25(consulta, k))
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "retriever.buscar_bm25",
-                (time.perf_counter() - t0) * 1000,
-                metadata={"consulta": consulta, "k": k, "resultados": len(resultados)},
-            )
-        return resultados
+        return self._buscar_con(
+            consulta, k, self._ranking_bm25, "retriever.buscar_bm25"
+        )
 
     def buscar(self, consulta: str, k: int = 5) -> list[ResultadoBusqueda]:
         if not self.chunks or self.index is None or self.bm25 is None:
@@ -149,33 +165,36 @@ class FaissBm25Retriever(RetrieverPort):
         if not dense_ranked or dense_ranked[0][1] < self.umbral_denso:
             # Sin evidencia densa suficiente (p. ej. pregunta fuera del corpus):
             # se devuelve vacío para que el caso de uso responda "no sé" sin llamar al LLM.
-            if self.tracer:
-                self.tracer.registrar_paso(
-                    "retriever.buscar",
-                    0.0,
-                    metadata={
-                        "consulta": consulta,
-                        "k": k,
-                        "resultados": 0,
-                        "sin_evidencia": True,
-                        "umbral_denso": self.umbral_denso,
-                    },
-                )
+            self.tracer.registrar_paso(
+                "retriever.buscar",
+                0.0,
+                metadata={
+                    "consulta": consulta,
+                    "k": k,
+                    "resultados": 0,
+                    "sin_evidencia": True,
+                    "umbral_denso": self.umbral_denso,
+                },
+            )
             return []
 
         bm25_ranked = self._ranking_bm25(consulta, k * 3)
         fused = self._rrf(dense_ranked, bm25_ranked, k=self.rrf_k)[:k]
         resultados = self._resultados(fused)
 
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "retriever.buscar",
-                (time.perf_counter() - t0) * 1000,
-                metadata={"consulta": consulta, "k": k, "resultados": len(resultados)},
-            )
+        self.tracer.registrar_paso(
+            "retriever.buscar",
+            (time.perf_counter() - t0) * 1000,
+            metadata={"consulta": consulta, "k": k, "resultados": len(resultados)},
+        )
         return resultados
 
-    def _rrf(self, ranked_a, ranked_b, k: int = 60):
+    def _rrf(
+        self,
+        ranked_a: list[tuple[int, float]],
+        ranked_b: list[tuple[int, float]],
+        k: int = 60,
+    ) -> list[tuple[int, float]]:
         scores: dict[int, float] = {}
         for rank, (idx, _) in enumerate(ranked_a):
             scores[idx] = scores.get(idx, 0) + 1.0 / (k + rank + 1)
@@ -183,7 +202,7 @@ class FaissBm25Retriever(RetrieverPort):
             scores[idx] = scores.get(idx, 0) + 1.0 / (k + rank + 1)
         return sorted(scores.items(), key=lambda x: x[1], reverse=True)
 
-    def guardar(self, ruta: str | None = None):
+    def guardar(self, ruta: str | None = None) -> None:
         """Persiste el índice, los chunks, el BM25 y los metadatos en disco."""
         ruta = ruta or self.index_dir
         os.makedirs(ruta, exist_ok=True)

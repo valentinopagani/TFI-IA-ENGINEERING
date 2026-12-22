@@ -1,0 +1,35 @@
+# Ficha estructurada del contrato (la lee scripts/importar_datos.py antes de [[Pagina 1]])
+id: contrato_004
+inquilino_id: inquilino_004
+inmueble_id: inmueble_004
+fecha_inicio: 2024-09-01
+fecha_fin: 2027-09-01
+deposito_en_garantia: 200000
+alquiler_mensual: 200000
+expensas_a_cargo_del_inquilino: true
+comision_a_cargo_del_inquilino: false
+path_documento: contratos/contrato_004.txt
+pagina_firma: 2
+
+[[Pagina 1]]
+CONTRATO DE LOCACIÓN DE VIVIENDA
+PARTES: El propietario (locador) y el inquilino identificado como inquilino_004 celebran el presente contrato de locación de vivienda sobre el inmueble inmueble_004, ubicado en Belgrano 789, Córdoba.
+
+PLAZO: Desde el 1 de septiembre de 2024 hasta el 1 de septiembre de 2027, conforme al artículo 1198 del Código Civil y Comercial.
+
+PRECIO: El alquiler mensual es de $200.000, pagadero dentro de los primeros cinco días de cada mes. Las partes pactaron ajustes trimestrales conforme al índice que acuerden, de acuerdo con el artículo 1199.
+
+DEPÓSITO EN GARANTÍA: El inquilino entrega $200.000 en concepto de depósito en garantía. La devolución se efectuará dentro de los treinta días corridos de la restitución del inmueble, según el artículo 1196.
+
+[[Pagina 2]]
+EXPENSAS: El inquilino abona las expensas habituales del edificio por $35.000 mensuales. Las expensas extraordinarias que no derivan de gastos habituales quedan a cargo del propietario (art. 1209 CCyC).
+
+COMISIÓN INMOBILIARIA: La comisión por la operación de alquiler queda a cargo del propietario.
+
+CONSERVACIÓN Y USO: El inmueble se destina a vivienda. El propietario mantiene la cosa apta para el uso convenido y el inquilino responde por los daños causados por su culpa o negligencia (arts. 1201 y 1206 CCyC).
+
+RESCISIÓN ANTICIPADA: El inquilino podrá resolver la contratación abonando el diez por ciento (10%) del saldo del canon locativo futuro hasta la fecha de finalización pactada (art. 1221 CCyC).
+
+CESIÓN Y SUBLOCACIÓN: El inquilino no podrá ceder el contrato ni sublocar sin consentimiento previo y por escrito del propietario.
+
+FIRMAS: En Córdoba, a los 20 días de agosto de 2024. Firmas en la página 2.

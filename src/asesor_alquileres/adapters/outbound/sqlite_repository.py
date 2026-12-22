@@ -10,20 +10,23 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date, datetime
+from typing import Any
+from uuid import uuid4
 
 from asesor_alquileres.application.ports.approval_port import ApprovalPort
 from asesor_alquileres.application.ports.repository_port import RepositoryPort
-from asesor_alquileres.domain.errors import (
-    SolicitudNoEncontrada,
-    SolicitudYaResuelta,
-    VisitaNoEncontrada,
-    VisitaYaAprobada,
-)
 from asesor_alquileres.domain.models import (
+    AccionAprobacion,
     Contrato,
+    EstadoSolicitud,
+    EstadoVisita,
     Inmueble,
     SolicitudAprobacion,
     Visita,
+)
+from asesor_alquileres.domain.reglas import (
+    validar_solicitud_pendiente,
+    validar_visita_pendiente,
 )
 
 
@@ -57,7 +60,7 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
                     direccion TEXT,
                     ciudad TEXT,
                     precio_alquiler_mensual REAL,
-                    expensas_mensuales REAL,
+                    expensas_habituales_mensuales REAL,
                     impuesto_inmobiliario_anual REAL,
                     comision_inmobiliaria_una_vez REAL,
                     disponible INTEGER
@@ -71,6 +74,7 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
                     deposito_en_garantia REAL,
                     alquiler_mensual REAL,
                     expensas_a_cargo_del_inquilino INTEGER,
+                    comision_a_cargo_del_inquilino INTEGER,
                     path_documento TEXT,
                     pagina_firma INTEGER
                 );
@@ -94,22 +98,52 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
                 );
                 """
             )
-            # Migración liviana para bases creadas con la versión anterior del esquema
-            columnas = {
-                fila["name"]
-                for fila in con.execute("PRAGMA table_info(solicitudes_aprobacion)").fetchall()
-            }
-            for columna in ("resuelta_por", "resuelta_en"):
-                if columna not in columnas:
-                    con.execute(
-                        f"ALTER TABLE solicitudes_aprobacion ADD COLUMN {columna} TEXT"
-                    )
+            self._migrar_esquema(con)
+
+    def _migrar_esquema(self, con: sqlite3.Connection) -> None:
+        """Migración liviana para bases creadas con versiones anteriores del esquema."""
+        columnas_inmuebles = {
+            fila["name"]
+            for fila in con.execute("PRAGMA table_info(inmuebles)").fetchall()
+        }
+        if (
+            "expensas_mensuales" in columnas_inmuebles
+            and "expensas_habituales_mensuales" not in columnas_inmuebles
+        ):
+            con.execute(
+                "ALTER TABLE inmuebles RENAME COLUMN expensas_mensuales "
+                "TO expensas_habituales_mensuales"
+            )
+
+        columnas_contratos = {
+            fila["name"]
+            for fila in con.execute("PRAGMA table_info(contratos)").fetchall()
+        }
+        if "comision_a_cargo_del_inquilino" not in columnas_contratos:
+            con.execute(
+                "ALTER TABLE contratos ADD COLUMN comision_a_cargo_del_inquilino "
+                "INTEGER NOT NULL DEFAULT 0"
+            )
+
+        columnas_solicitudes = {
+            fila["name"]
+            for fila in con.execute(
+                "PRAGMA table_info(solicitudes_aprobacion)"
+            ).fetchall()
+        }
+        for columna in ("resuelta_por", "resuelta_en"):
+            if columna not in columnas_solicitudes:
+                con.execute(
+                    f"ALTER TABLE solicitudes_aprobacion ADD COLUMN {columna} TEXT"
+                )
 
     # --- RepositoryPort ---
 
-    def obtener_inmueble(self, id: str) -> Inmueble | None:
+    def obtener_inmueble(self, inmueble_id: str) -> Inmueble | None:
         with self._conexion() as con:
-            fila = con.execute("SELECT * FROM inmuebles WHERE id = ?", (id,)).fetchone()
+            fila = con.execute(
+                "SELECT * FROM inmuebles WHERE id = ?", (inmueble_id,)
+            ).fetchone()
         if not fila:
             return None
         return Inmueble(
@@ -117,17 +151,13 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
             direccion=fila["direccion"],
             ciudad=fila["ciudad"],
             precio_alquiler_mensual=fila["precio_alquiler_mensual"],
-            expensas_mensuales=fila["expensas_mensuales"],
+            expensas_habituales_mensuales=fila["expensas_habituales_mensuales"],
             impuesto_inmobiliario_anual=fila["impuesto_inmobiliario_anual"],
             comision_inmobiliaria_una_vez=fila["comision_inmobiliaria_una_vez"],
             disponible=bool(fila["disponible"]),
         )
 
-    def obtener_contrato(self, id: str) -> Contrato | None:
-        with self._conexion() as con:
-            fila = con.execute("SELECT * FROM contratos WHERE id = ?", (id,)).fetchone()
-        if not fila:
-            return None
+    def _fila_a_contrato(self, fila: sqlite3.Row) -> Contrato:
         return Contrato(
             id=fila["id"],
             inquilino_id=fila["inquilino_id"],
@@ -137,9 +167,28 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
             deposito_en_garantia=fila["deposito_en_garantia"],
             alquiler_mensual=fila["alquiler_mensual"],
             expensas_a_cargo_del_inquilino=bool(fila["expensas_a_cargo_del_inquilino"]),
+            comision_a_cargo_del_inquilino=bool(
+                fila["comision_a_cargo_del_inquilino"]
+            ),
             path_documento=fila["path_documento"],
             pagina_firma=fila["pagina_firma"],
         )
+
+    def obtener_contrato(self, contrato_id: str) -> Contrato | None:
+        with self._conexion() as con:
+            fila = con.execute(
+                "SELECT * FROM contratos WHERE id = ?", (contrato_id,)
+            ).fetchone()
+        return self._fila_a_contrato(fila) if fila else None
+
+    def obtener_contrato_por_inmueble(self, inmueble_id: str) -> Contrato | None:
+        with self._conexion() as con:
+            fila = con.execute(
+                "SELECT * FROM contratos WHERE inmueble_id = ? "
+                "ORDER BY fecha_inicio DESC, id LIMIT 1",
+                (inmueble_id,),
+            ).fetchone()
+        return self._fila_a_contrato(fila) if fila else None
 
     def _fila_a_visita(self, fila: sqlite3.Row) -> Visita:
         return Visita(
@@ -147,66 +196,64 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
             inmueble_id=fila["inmueble_id"],
             solicitante_id=fila["solicitante_id"],
             fecha_propuesta=datetime.fromisoformat(fila["fecha_propuesta"]),
-            estado=fila["estado"],
+            estado=EstadoVisita(fila["estado"]),
             aprobada_por=fila["aprobada_por"],
         )
 
     def guardar_visita(self, visita: Visita) -> Visita:
         with self._conexion() as con:
             con.execute(
-                "INSERT INTO visitas (id, inmueble_id, solicitante_id, fecha_propuesta, estado, aprobada_por, creado_en) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO visitas "
+                "(id, inmueble_id, solicitante_id, fecha_propuesta, estado, aprobada_por, "
+                "creado_en) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (
                     visita.id,
                     visita.inmueble_id,
                     visita.solicitante_id,
                     visita.fecha_propuesta.isoformat(),
-                    visita.estado,
+                    visita.estado.value,
                     visita.aprobada_por,
                     datetime.now().isoformat(),
                 ),
             )
         return visita
 
-    def obtener_visita(self, id: str) -> Visita | None:
-        with self._conexion() as con:
-            fila = con.execute("SELECT * FROM visitas WHERE id = ?", (id,)).fetchone()
-        return self._fila_a_visita(fila) if fila else None
-
     def obtener_visitas_pendientes(self) -> list[Visita]:
         with self._conexion() as con:
             filas = con.execute(
-                "SELECT * FROM visitas WHERE estado = 'pendiente_aprobacion' ORDER BY fecha_propuesta"
+                "SELECT * FROM visitas WHERE estado = ? ORDER BY fecha_propuesta",
+                (EstadoVisita.PENDIENTE_APROBACION.value,),
             ).fetchall()
         return [self._fila_a_visita(fila) for fila in filas]
 
-    def _resolver_visita(self, id: str, nuevo_estado: str, por: str) -> Visita:
+    def _resolver_visita(
+        self, visita_id: str, nuevo_estado: EstadoVisita, aprobado_por: str
+    ) -> Visita:
         with self._conexion() as con:
-            fila = con.execute("SELECT * FROM visitas WHERE id = ?", (id,)).fetchone()
-            if not fila:
-                raise VisitaNoEncontrada(f"No se encontró la visita {id}")
-            if fila["estado"] != "pendiente_aprobacion":
-                raise VisitaYaAprobada(
-                    f"La visita {id} no está pendiente de aprobación (estado: {fila['estado']})."
-                )
+            fila = con.execute(
+                "SELECT * FROM visitas WHERE id = ?", (visita_id,)
+            ).fetchone()
+            validar_visita_pendiente(visita_id, fila["estado"] if fila else None)
             con.execute(
                 "UPDATE visitas SET estado = ?, aprobada_por = ? WHERE id = ?",
-                (nuevo_estado, por, id),
+                (nuevo_estado.value, aprobado_por, visita_id),
             )
-            actualizada = con.execute("SELECT * FROM visitas WHERE id = ?", (id,)).fetchone()
+            actualizada = con.execute(
+                "SELECT * FROM visitas WHERE id = ?", (visita_id,)
+            ).fetchone()
         return self._fila_a_visita(actualizada)
 
-    def aprobar_visita(self, id: str, por: str) -> Visita:
-        return self._resolver_visita(id, "aprobada", por)
+    def aprobar_visita(self, visita_id: str, aprobado_por: str) -> Visita:
+        return self._resolver_visita(visita_id, EstadoVisita.APROBADA, aprobado_por)
 
-    def rechazar_visita(self, id: str, por: str) -> Visita:
-        return self._resolver_visita(id, "rechazada", por)
+    def rechazar_visita(self, visita_id: str, aprobado_por: str) -> Visita:
+        return self._resolver_visita(visita_id, EstadoVisita.RECHAZADA, aprobado_por)
 
     # --- ApprovalPort ---
 
-    def solicitar_aprobacion(self, accion: str, contexto: dict) -> str:
-        from uuid import uuid4
-
+    def solicitar_aprobacion(
+        self, accion: AccionAprobacion, contexto: dict[str, Any]
+    ) -> str:
         solicitud_id = str(uuid4())
         with self._conexion() as con:
             con.execute(
@@ -215,9 +262,9 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
                 "VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (
                     solicitud_id,
-                    accion,
+                    accion.value if isinstance(accion, AccionAprobacion) else accion,
                     json.dumps(contexto, ensure_ascii=False, default=str),
-                    "pendiente",
+                    EstadoSolicitud.PENDIENTE.value,
                     datetime.now().isoformat(),
                     None,
                     None,
@@ -228,9 +275,9 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
     def _fila_a_solicitud(self, fila: sqlite3.Row) -> SolicitudAprobacion:
         return SolicitudAprobacion(
             id=fila["id"],
-            accion=fila["accion"],
+            accion=AccionAprobacion(fila["accion"]),
             contexto=json.loads(fila["contexto"]) if fila["contexto"] else {},
-            estado=fila["estado"],
+            estado=EstadoSolicitud(fila["estado"]),
             creado_en=datetime.fromisoformat(fila["creado_en"]),
             resuelta_por=fila["resuelta_por"],
             resuelta_en=(
@@ -247,32 +294,22 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
             ).fetchone()
         return self._fila_a_solicitud(fila) if fila else None
 
-    def esta_aprobada(self, id_solicitud: str) -> bool:
-        with self._conexion() as con:
-            fila = con.execute(
-                "SELECT estado FROM solicitudes_aprobacion WHERE id = ?", (id_solicitud,)
-            ).fetchone()
-        return bool(fila and fila["estado"] == "aprobada")
-
     def resolver_solicitud(
-        self, id_solicitud: str, aprobada: bool, por: str
+        self, id_solicitud: str, aprobada: bool, resuelto_por: str
     ) -> SolicitudAprobacion:
-        nuevo_estado = "aprobada" if aprobada else "rechazada"
+        nuevo_estado = (
+            EstadoSolicitud.APROBADA if aprobada else EstadoSolicitud.RECHAZADA
+        )
         ahora = datetime.now().isoformat()
         with self._conexion() as con:
             fila = con.execute(
                 "SELECT * FROM solicitudes_aprobacion WHERE id = ?", (id_solicitud,)
             ).fetchone()
-            if not fila:
-                raise SolicitudNoEncontrada(f"No se encontró la solicitud {id_solicitud}")
-            if fila["estado"] != "pendiente":
-                raise SolicitudYaResuelta(
-                    f"La solicitud {id_solicitud} ya fue resuelta ({fila['estado']})."
-                )
+            validar_solicitud_pendiente(id_solicitud, fila["estado"] if fila else None)
             con.execute(
                 "UPDATE solicitudes_aprobacion SET estado = ?, resuelta_por = ?, resuelta_en = ? "
                 "WHERE id = ?",
-                (nuevo_estado, por, ahora, id_solicitud),
+                (nuevo_estado.value, resuelto_por, ahora, id_solicitud),
             )
             actualizada = con.execute(
                 "SELECT * FROM solicitudes_aprobacion WHERE id = ?", (id_solicitud,)
@@ -282,8 +319,8 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
     def listar_solicitudes_pendientes(self) -> list[SolicitudAprobacion]:
         with self._conexion() as con:
             filas = con.execute(
-                "SELECT * FROM solicitudes_aprobacion WHERE estado = 'pendiente' "
-                "ORDER BY creado_en"
+                "SELECT * FROM solicitudes_aprobacion WHERE estado = ? ORDER BY creado_en",
+                (EstadoSolicitud.PENDIENTE.value,),
             ).fetchall()
         return [self._fila_a_solicitud(fila) for fila in filas]
 
@@ -293,12 +330,10 @@ class SqliteRepository(RepositoryPort, ApprovalPort):
         with self._conexion() as con:
             return int(con.execute("SELECT COUNT(*) FROM inmuebles").fetchone()[0])
 
-    def guardar_visita_semilla(self, valores: tuple) -> None:
-        """Inserta una visita de ejemplo de forma idempotente (usado por el seed)."""
+    def contar_contratos(self) -> int:
         with self._conexion() as con:
-            con.execute(
-                "INSERT OR REPLACE INTO visitas "
-                "(id, inmueble_id, solicitante_id, fecha_propuesta, estado, aprobada_por, creado_en) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                valores,
-            )
+            return int(con.execute("SELECT COUNT(*) FROM contratos").fetchone()[0])
+
+    def contar_visitas(self) -> int:
+        with self._conexion() as con:
+            return int(con.execute("SELECT COUNT(*) FROM visitas").fetchone()[0])

@@ -7,14 +7,11 @@ Uso:
 
 import argparse
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "src"))
-
 RUTA_POR_DEFECTO = str(RAIZ / "data" / "trazas.jsonl")
 
 
@@ -23,8 +20,8 @@ def cargar_eventos(ruta: str) -> list[dict[str, Any]]:
     if not Path(ruta).exists():
         return eventos
     with open(ruta, encoding="utf-8") as archivo:
-        for linea in archivo:
-            linea = linea.strip()
+        for cruda in archivo:
+            linea = cruda.strip()
             if not linea:
                 continue
             try:
@@ -38,7 +35,8 @@ def percentil(valores: list[float], p: float) -> float:
     if not valores:
         return 0.0
     ordenados = sorted(valores)
-    indice = max(0, min(len(ordenados) - 1, round((p / 100) * (len(ordenados) - 1))))
+    posicion = round((p / 100) * (len(ordenados) - 1))
+    indice = max(0, min(len(ordenados) - 1, posicion))
     return float(ordenados[indice])
 
 
@@ -114,16 +112,23 @@ def imprimir(resumen: dict[str, Any]) -> None:
         f"costo_total_usd={t['costo_total_usd']}"
     )
     print("\n=== POR PASO ===")
-    print(f"{'paso':<44} {'n':>4} {'prom_ms':>9} {'p95_ms':>9} {'max_ms':>9} {'tok_in':>7} {'tok_out':>7} {'usd':>10}")
+    print(
+        f"{'paso':<44} {'n':>4} {'prom_ms':>9} {'p95_ms':>9} "
+        f"{'max_ms':>9} {'tok_in':>7} {'tok_out':>7} {'usd':>10}"
+    )
     for p in resumen["por_paso"]:
         print(
-            f"{p['nombre']:<44} {p['llamadas']:>4} {p['latencia_promedio_ms']:>9} "
-            f"{p['p95_ms']:>9} {p['max_ms']:>9} {p['tokens_entrada']:>7} "
+            f"{p['nombre']:<44} {p['llamadas']:>4} "
+            f"{p['latencia_promedio_ms']:>9} {p['p95_ms']:>9} "
+            f"{p['max_ms']:>9} {p['tokens_entrada']:>7} "
             f"{p['tokens_salida']:>7} {p['costo_usd']:>10}"
         )
     print("\n=== POR DÍA ===")
     for dia, datos in resumen["por_dia"].items():
-        print(f"{dia}: pasos={datos['pasos']} tokens={datos['tokens']} costo_usd={datos['costo_usd']}")
+        print(
+            f"{dia}: pasos={datos['pasos']} tokens={datos['tokens']} "
+            f"costo_usd={datos['costo_usd']}"
+        )
     if resumen["paso_mas_lento"]:
         lento = resumen["paso_mas_lento"]
         print(f"\nPaso más lento: {lento['nombre']} ({lento['latencia_ms']} ms)")

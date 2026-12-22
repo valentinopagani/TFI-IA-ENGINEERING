@@ -5,11 +5,11 @@ import time
 from asesor_alquileres.application.ports.approval_port import ApprovalPort
 from asesor_alquileres.application.ports.repository_port import RepositoryPort
 from asesor_alquileres.application.ports.tracer_port import TracerPort
-from asesor_alquileres.domain.errors import (
-    SolicitudNoEncontrada,
-    SolicitudYaResuelta,
-    VisitaNoEncontrada,
-)
+from asesor_alquileres.application.tracer_nulo import NullTracer
+from asesor_alquileres.application.use_cases.resultados import ResultadoResolucion
+from asesor_alquileres.domain.errors import VisitaNoEncontrada
+from asesor_alquileres.domain.models import AccionAprobacion, Visita
+from asesor_alquileres.domain.reglas import validar_solicitud_pendiente
 
 
 class ResolverAprobacion:
@@ -27,23 +27,22 @@ class ResolverAprobacion:
     ):
         self.repository = repository
         self.approval = approval
-        self.tracer = tracer
+        self.tracer = tracer or NullTracer()
 
-    def ejecutar(self, solicitud_id: str, aprobada: bool, aprobado_por: str) -> dict:
+    def ejecutar(
+        self, solicitud_id: str, aprobada: bool, aprobado_por: str
+    ) -> ResultadoResolucion:
         t0 = time.perf_counter()
         if not aprobado_por or not aprobado_por.strip():
             raise ValueError("aprobado_por es obligatorio")
 
         solicitud = self.approval.obtener_solicitud(solicitud_id)
-        if solicitud is None:
-            raise SolicitudNoEncontrada(f"No se encontró la solicitud {solicitud_id}")
-        if not solicitud.pendiente:
-            raise SolicitudYaResuelta(
-                f"La solicitud {solicitud_id} ya fue resuelta ({solicitud.estado})."
-            )
+        validar_solicitud_pendiente(
+            solicitud_id, solicitud.estado if solicitud is not None else None
+        )
 
-        visita = None
-        if solicitud.accion == "agendar_visita":
+        visita: Visita | None = None
+        if solicitud is not None and solicitud.accion == AccionAprobacion.AGENDAR_VISITA:
             visita_id = solicitud.contexto.get("visita_id")
             if not visita_id:
                 raise VisitaNoEncontrada(
@@ -56,15 +55,14 @@ class ResolverAprobacion:
 
         resuelta = self.approval.resolver_solicitud(solicitud_id, aprobada, aprobado_por)
 
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "use_case.resolver_aprobacion",
-                (time.perf_counter() - t0) * 1000,
-                metadata={
-                    "solicitud_id": solicitud_id,
-                    "aprobada": aprobada,
-                    "estado": resuelta.estado,
-                },
-            )
+        self.tracer.registrar_paso(
+            "use_case.resolver_aprobacion",
+            (time.perf_counter() - t0) * 1000,
+            metadata={
+                "solicitud_id": solicitud_id,
+                "aprobada": aprobada,
+                "estado": resuelta.estado.value,
+            },
+        )
 
-        return {"solicitud": resuelta, "visita": visita}
+        return ResultadoResolucion(solicitud=resuelta, visita=visita)

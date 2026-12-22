@@ -14,7 +14,7 @@ El adaptador de LLM necesita un proveedor de chat y embeddings para el RAG. La c
 - `max_tokens=2000` por llamada como tope de costo/latencia.
 
 ## Alternativa descartada
-**Usar solo OpenAI (`gpt-4o-mini` + `text-embedding-3-small`) como adaptador único.** Se descartó en la práctica porque la cuenta disponible es de OpenRouter sin créditos: los modelos pagos devuelven `402 Insufficient credits` y no hay endpoint de embeddings. Además, un corpus pequeño de 16 chunks no justifica depender de la red para vectorizar consultas.
+**Usar solo OpenAI (`gpt-4o-mini` + `text-embedding-3-small`) como adaptador único.** Se descartó en la práctica porque la cuenta disponible es de OpenRouter sin créditos: los modelos pagos devuelven `402 Insufficient credits` y no hay endpoint de embeddings. Además, un corpus pequeño de 60 chunks no justifica depender de la red para vectorizar consultas.
 
 También se descartó **vectorizar con un modelo de embeddings descargado de la API de OpenAI/OpenRouter** por el mismo motivo (sin créditos) y **usar solo BM25** porque se pierden coincidencias semánticas (por ejemplo, preguntas parafraseadas sobre "descontar" vs "deducir").
 

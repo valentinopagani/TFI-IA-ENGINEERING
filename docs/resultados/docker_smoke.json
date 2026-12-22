@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-22",
+  "entorno": "Docker Desktop 29.10.2 sobre WSL2 (Ubuntu), docker compose v5.8.1",
+  "nota": "Smoke real con OPENAI_API_KEY=sk-or-smoke-dummy para usar embeddings locales (fastembed) sin llamadas externas al LLM; no valida respuestas generadas por el LLM.",
+  "build": {
+    "comando": "docker build -t asesor-alquileres:latest .",
+    "resultado": "OK"
+  },
+  "init": {
+    "datos_importados": {"inmuebles": 10, "contratos": 5},
+    "indice_reconstruido_por_huella": true,
+    "indice": {
+      "documentos": 11,
+      "paginas": 29,
+      "chunks": 60,
+      "dim": 384,
+      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    },
+    "segunda_ejecucion": "Índice RAG: vigente en /app/data/index"
+  },
+  "api": {
+    "estado_compose": "healthy",
+    "usuario": "uid=1000(app) gid=1000(app)",
+    "salud": {
+      "estado": "ok",
+      "rag_cargado": true,
+      "agente_listo": true,
+      "proveedor_llm": "openrouter"
+    },
+    "costo_inmueble_001": {
+      "alquiler": 280000.0,
+      "expensas": 45000.0,
+      "comision_amortizada": 15000.0,
+      "total": 340000.0
+    },
+    "consulta_fuera_corpus": {
+      "pregunta": "¿Cuál es la receta de la tortilla de papas?",
+      "citas": [],
+      "documentos": [],
+      "respuesta_incluye_no_encontre": true,
+      "llamada_llm": false
+    }
+  },
+  "mcp": {
+    "comando": "docker compose --profile mcp run --rm -T mcp",
+    "initialize": {
+      "protocolVersion": "2024-11-05",
+      "serverInfo": {"name": "asesor-alquileres-mcp", "version": ""},
+      "capabilities": {"tools": {"listChanged": false}}
+    }
+  },
+  "permisos": "Los archivos generados en data/ (datos.db, index/, fastembed_cache/, trazas.jsonl, checkpoints.db) quedaron con UID:GID 1000:1000"
+}

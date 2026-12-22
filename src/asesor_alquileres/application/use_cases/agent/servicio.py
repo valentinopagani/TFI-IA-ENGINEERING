@@ -4,7 +4,18 @@ import time
 from typing import Any
 
 from asesor_alquileres.application.ports.tracer_port import TracerPort
-from asesor_alquileres.application.seguridad import MENSAJE_BLOQUEO, detectar_inyeccion
+from asesor_alquileres.application.seguridad import (
+    MENSAJE_BLOQUEO,
+    bloquear_si_inyeccion,
+)
+from asesor_alquileres.application.tracer_nulo import NullTracer
+from asesor_alquileres.application.use_cases.agent.state import Intencion
+
+_INTENCIONES_HERRAMIENTA = (
+    Intencion.CALCULAR_COSTO.value,
+    Intencion.VERIFICAR_CLAUSULA.value,
+    Intencion.AGENDAR_VISITA.value,
+)
 
 
 class AgenteConversacional:
@@ -12,7 +23,7 @@ class AgenteConversacional:
 
     def __init__(self, grafo, tracer: TracerPort | None = None):
         self.grafo = grafo
-        self.tracer = tracer
+        self.tracer = tracer or NullTracer()
 
     def ejecutar(
         self,
@@ -20,17 +31,9 @@ class AgenteConversacional:
         sesion_id: str = "default",
         parametros: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        if detectar_inyeccion(mensaje):
-            if self.tracer:
-                self.tracer.registrar_paso(
-                    "seguridad.inyeccion_bloqueada",
-                    0.0,
-                    metadata={
-                        "consulta": mensaje,
-                        "sesion_id": sesion_id,
-                        "canal": "agente",
-                    },
-                )
+        if bloquear_si_inyeccion(
+            mensaje, self.tracer, {"sesion_id": sesion_id, "canal": "agente"}
+        ):
             return {
                 "respuesta": MENSAJE_BLOQUEO,
                 "intencion": "bloqueada",
@@ -59,48 +62,45 @@ class AgenteConversacional:
         latencia_total_ms = (time.perf_counter() - t0) * 1000
         intencion = resultado.get("intencion") or "desconocida"
 
-        if self.tracer:
-            # Traza de conversación del turno: refleja el camino real recorrido en el grafo
-            pasos: list[dict[str, Any]] = [{"nodo": "router", "intencion": intencion}]
-            if intencion == "consulta_documento":
-                pasos.append(
-                    {
-                        "nodo": "retriever",
-                        "resultados": len(resultado.get("contexto_rag") or []),
-                    }
-                )
-            elif intencion in ("calcular_costo", "verificar_clausula", "agendar_visita"):
-                pasos.append(
-                    {
-                        "nodo": "tools_ejecutor",
-                        "herramienta": resultado.get("herramienta_a_ejecutar") or intencion,
-                    }
-                )
-                if resultado.get("requiere_aprobacion"):
-                    pasos.append(
-                        {
-                            "nodo": "human_in_loop",
-                            "solicitud_id": resultado.get("id_aprobacion_pendiente"),
-                        }
-                    )
-            pasos.append({"nodo": "responder"})
-
-            metadata = {
-                "sesion_id": sesion_id,
-                "intencion": intencion,
-                "requiere_aprobacion": bool(resultado.get("requiere_aprobacion")),
-                "id_aprobacion_pendiente": resultado.get("id_aprobacion_pendiente"),
-                "cantidad_citas": len(resultado.get("citas") or []),
-                "latencia_total_ms": round(latencia_total_ms, 2),
-            }
-            self.tracer.trazar("conversacion", pasos, metadata=metadata)
-            self.tracer.registrar_paso(
-                "agente.ejecutar", latencia_total_ms, metadata=metadata
+        # Traza de conversación del turno: refleja el camino real recorrido en el grafo
+        pasos: list[dict[str, Any]] = [{"nodo": "router", "intencion": intencion}]
+        if intencion == Intencion.CONSULTA_DOCUMENTO.value:
+            pasos.append(
+                {
+                    "nodo": "retriever",
+                    "resultados": len(resultado.get("contexto_rag") or []),
+                }
             )
+        elif intencion in _INTENCIONES_HERRAMIENTA:
+            pasos.append(
+                {
+                    "nodo": "tools_ejecutor",
+                    "herramienta": resultado.get("herramienta_a_ejecutar") or intencion,
+                }
+            )
+            if resultado.get("requiere_aprobacion"):
+                pasos.append(
+                    {
+                        "nodo": "human_in_loop",
+                        "solicitud_id": resultado.get("id_aprobacion_pendiente"),
+                    }
+                )
+        pasos.append({"nodo": "responder"})
+
+        metadata = {
+            "sesion_id": sesion_id,
+            "intencion": intencion,
+            "requiere_aprobacion": bool(resultado.get("requiere_aprobacion")),
+            "id_aprobacion_pendiente": resultado.get("id_aprobacion_pendiente"),
+            "cantidad_citas": len(resultado.get("citas") or []),
+            "latencia_total_ms": round(latencia_total_ms, 2),
+        }
+        self.tracer.trazar("conversacion", pasos, metadata=metadata)
+        self.tracer.registrar_paso("agente.ejecutar", latencia_total_ms, metadata=metadata)
 
         return {
             "respuesta": resultado.get("respuesta_final") or "",
-            "intencion": resultado.get("intencion") or "desconocida",
+            "intencion": intencion,
             "citas": resultado.get("citas") or [],
             "requiere_aprobacion": bool(resultado.get("requiere_aprobacion")),
             "id_aprobacion_pendiente": resultado.get("id_aprobacion_pendiente"),

@@ -6,26 +6,26 @@ El modelo multilingüe se descarga una vez y queda cacheado por fastembed.
 
 import os
 import time
-from pathlib import Path
+from typing import Any
 
 from asesor_alquileres.application.ports.tracer_port import TracerPort
+from asesor_alquileres.application.tracer_nulo import NullTracer
+from asesor_alquileres.rutas import ruta_datos_por_defecto
 
 MODELO_LOCAL_POR_DEFECTO = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-# Caché local al proyecto (ignorada por git) en vez del /tmp del sistema
-CACHE_LOCAL_POR_DEFECTO = str(
-    Path(__file__).resolve().parents[4] / "data" / "fastembed_cache"
-)
 
 
 class LocalEmbeddings:
     def __init__(self, modelo: str | None = None, tracer: TracerPort | None = None):
-        self.modelo = modelo or os.getenv("EMBEDDING_MODEL") or MODELO_LOCAL_POR_DEFECTO
-        self.cache_dir = os.getenv("FASTEMBED_CACHE_DIR") or CACHE_LOCAL_POR_DEFECTO
-        self.tracer = tracer
-        self._model = None
-        self._dim: int | None = None
+        self.modelo = modelo or MODELO_LOCAL_POR_DEFECTO
+        # Caché local al proyecto (ignorada por git) en vez del /tmp del sistema
+        self.cache_dir = os.getenv("FASTEMBED_CACHE_DIR") or str(
+            ruta_datos_por_defecto() / "fastembed_cache"
+        )
+        self.tracer = tracer or NullTracer()
+        self._model: Any = None
 
-    def _cargar(self):
+    def _cargar(self) -> Any:
         if self._model is None:
             from fastembed import TextEmbedding
 
@@ -44,17 +44,9 @@ class LocalEmbeddings:
         t0 = time.perf_counter()
         vector = next(iter(self._cargar().embed([texto])))
         salida = [float(x) for x in vector]
-        self._dim = len(salida)
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "embedding.local",
-                (time.perf_counter() - t0) * 1000,
-                metadata={"modelo": self.modelo},
-            )
+        self.tracer.registrar_paso(
+            "embedding.local",
+            (time.perf_counter() - t0) * 1000,
+            metadata={"modelo": self.modelo},
+        )
         return salida
-
-    @property
-    def dim(self) -> int:
-        if self._dim is None:
-            self.embedding("dimensión")
-        return int(self._dim or 0)

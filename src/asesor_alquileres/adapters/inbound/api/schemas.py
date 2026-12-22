@@ -1,13 +1,14 @@
 """Modelos Pydantic de request/response de la API FastAPI."""
 
-from datetime import datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 
 class ConsultaRequest(BaseModel):
-    pregunta: str = Field(..., min_length=1, description="Pregunta del usuario sobre contratos/leyes")
+    pregunta: str = Field(
+        ..., min_length=1, description="Pregunta del usuario sobre contratos/leyes"
+    )
 
 
 class ConsultaResponse(BaseModel):
@@ -23,7 +24,6 @@ class CostoRequest(BaseModel):
 class CostoResponse(BaseModel):
     alquiler: float
     expensas: float
-    impuestos: float
     comision_amortizada: float
     total: float
     detalle: str
@@ -31,19 +31,15 @@ class CostoResponse(BaseModel):
 
 class ClausulaRequest(BaseModel):
     contrato_id: str = Field(..., min_length=1, description="ID del contrato")
-    texto_clausula: str = Field(..., min_length=1, description="Texto de la cláusula a verificar")
+    texto_clausula: str = Field(
+        ..., min_length=1, description="Texto de la cláusula a verificar"
+    )
 
 
 class ClausulaResponse(BaseModel):
     aplica: bool | None = None
     explicacion: str
     citas: list[dict] = Field(default_factory=list)
-
-
-class VisitaRequest(BaseModel):
-    inmueble_id: str = Field(..., min_length=1)
-    solicitante_id: str = Field(..., min_length=1)
-    fecha_propuesta: datetime
 
 
 class VisitaOut(BaseModel):
@@ -72,15 +68,6 @@ class ResolucionResponse(BaseModel):
     visita_estado: str | None = None
 
 
-class VisitaPendienteResponse(BaseModel):
-    id: str
-    inmueble_id: str
-    solicitante_id: str
-    fecha_propuesta: str
-    estado: str
-    aprobada_por: str | None = None
-
-
 class SolicitudPendienteResponse(BaseModel):
     id: str
     accion: str
@@ -91,10 +78,15 @@ class SolicitudPendienteResponse(BaseModel):
 
 class AgenteRequest(BaseModel):
     mensaje: str = Field(..., min_length=1, description="Mensaje del usuario")
-    sesion_id: str = Field(default="default", min_length=1, description="ID de conversación (thread_id)")
+    sesion_id: str = Field(
+        default="default", min_length=1, description="ID de conversación (thread_id)"
+    )
     parametros: dict[str, Any] | None = Field(
         default=None,
-        description="Parámetros explícitos opcionales (inmueble_id, solicitante_id, fecha_propuesta, ...)",
+        description=(
+            "Parámetros explícitos opcionales "
+            "(inmueble_id, solicitante_id, fecha_propuesta, ...)"
+        ),
     )
 
 

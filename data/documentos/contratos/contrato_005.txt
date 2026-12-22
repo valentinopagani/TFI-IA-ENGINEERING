@@ -1,0 +1,35 @@
+# Ficha estructurada del contrato (la lee scripts/importar_datos.py antes de [[Pagina 1]])
+id: contrato_005
+inquilino_id: inquilino_005
+inmueble_id: inmueble_005
+fecha_inicio: 2025-01-15
+fecha_fin: 2028-01-15
+deposito_en_garantia: 170000
+alquiler_mensual: 170000
+expensas_a_cargo_del_inquilino: true
+comision_a_cargo_del_inquilino: false
+path_documento: contratos/contrato_005.txt
+pagina_firma: 2
+
+[[Pagina 1]]
+CONTRATO DE LOCACIÓN DE VIVIENDA
+PARTES: El propietario (locador) y el inquilino identificado como inquilino_005 celebran el presente contrato de locación de vivienda sobre el inmueble inmueble_005, ubicado en Rivadavia 1010, Mendoza.
+
+PLAZO: Desde el 15 de enero de 2025 hasta el 15 de enero de 2028, plazo libremente pactado según el artículo 1198 del CCyC.
+
+PRECIO: El alquiler mensual es de $170.000, pagadero por adelantado dentro de los primeros cinco días de cada mes. El ajuste se realizará cada tres meses por el índice pactado por las partes, conforme al artículo 1199.
+
+DEPÓSITO EN GARANTÍA: El inquilino entrega $170.000 en concepto de depósito en garantía. Será devuelto dentro de los treinta días corridos de finalizada la locación, de acuerdo con el artículo 1196.
+
+[[Pagina 2]]
+EXPENSAS: El inquilino abona las expensas habituales del edificio. Las expensas extraordinarias no habituales quedan exclusivamente a cargo del propietario (art. 1209 CCyC).
+
+COMISIÓN INMOBILIARIA: La comisión inmobiliaria por la operación queda a cargo del propietario.
+
+CONSERVACIÓN Y USO: El inmueble se destina exclusivamente a vivienda familiar. El propietario lo conserva en estado apto para el uso convenido y el inquilino lo restituye con el desgaste por uso normal (arts. 1201 y 1210 CCyC).
+
+RESCISIÓN ANTICIPADA: El inquilino puede resolver el contrato en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro calculado hasta la fecha de finalización pactada (art. 1221 CCyC).
+
+CESIÓN Y SUBLOCACIÓN: Prohibidas sin consentimiento previo y por escrito del propietario.
+
+FIRMAS: En Mendoza, a los 10 días de enero de 2025. Firmas en la página 2.

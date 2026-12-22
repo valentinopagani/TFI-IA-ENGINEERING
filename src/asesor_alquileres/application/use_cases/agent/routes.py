@@ -1,21 +1,24 @@
 """Rutas condicionales del grafo LangGraph."""
 
+from asesor_alquileres.application.use_cases.agent.state import AgentState, Intencion
 
-def ruta_despues_router(state) -> str:
+_INTENCIONES_HERRAMIENTA = (
+    Intencion.CALCULAR_COSTO.value,
+    Intencion.VERIFICAR_CLAUSULA.value,
+    Intencion.AGENDAR_VISITA.value,
+)
+
+
+def ruta_despues_router(state: AgentState) -> str:
     intencion = state.get("intencion", "")
-    if intencion == "consulta_documento":
+    if intencion == Intencion.CONSULTA_DOCUMENTO.value:
         return "retriever"
-    if intencion in ("calcular_costo", "verificar_clausula", "agendar_visita"):
+    if intencion in _INTENCIONES_HERRAMIENTA:
         return "tools_ejecutor"
     return "responder"
 
 
-def ruta_despues_tools_ejecutor(state) -> str:
+def ruta_despues_tools_ejecutor(state: AgentState) -> str:
     if state.get("requiere_aprobacion"):
         return "human_in_loop"
-    return "responder"
-
-
-def ruta_despues_human_in_loop(state) -> str:
-    # Tras registrar la solicitud de aprobación siempre se responde al usuario.
     return "responder"

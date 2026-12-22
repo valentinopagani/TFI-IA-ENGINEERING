@@ -1,0 +1,35 @@
+# Ficha estructurada del contrato (la lee scripts/importar_datos.py antes de [[Pagina 1]])
+id: contrato_003
+inquilino_id: inquilino_003
+inmueble_id: inmueble_003
+fecha_inicio: 2025-03-01
+fecha_fin: 2028-03-01
+deposito_en_garantia: 220000
+alquiler_mensual: 220000
+expensas_a_cargo_del_inquilino: true
+comision_a_cargo_del_inquilino: false
+path_documento: contratos/contrato_003.txt
+pagina_firma: 2
+
+[[Pagina 1]]
+CONTRATO DE LOCACIÓN DE VIVIENDA
+PARTES: El propietario (locador) y el inquilino identificado como inquilino_003 celebran el presente contrato de locación de vivienda sobre el inmueble inmueble_003, ubicado en San Martín 456, Rosario.
+
+PLAZO: Desde el 1 de marzo de 2025 hasta el 1 de marzo de 2028, plazo libremente pactado conforme al artículo 1198 del CCyC.
+
+PRECIO: El alquiler mensual es de $220.000, pagadero por adelantado dentro de los primeros cinco días de cada mes. El ajuste será semestral según el índice pactado por las partes, en los términos del artículo 1199 del CCyC.
+
+DEPÓSITO EN GARANTÍA: El inquilino entrega $220.000 en concepto de depósito en garantía. Será devuelto dentro de los treinta días corridos de finalizada la locación, conforme al artículo 1196.
+
+[[Pagina 2]]
+EXPENSAS: El inquilino abona las expensas habituales del edificio. Las expensas extraordinarias que no derivan de gastos habituales quedan exclusivamente a cargo del propietario (art. 1209 CCyC).
+
+COMISIÓN INMOBILIARIA: La comisión inmobiliaria por la operación es a cargo del propietario.
+
+CONSERVACIÓN Y USO: El inmueble se destina exclusivamente a vivienda. El propietario debe conservarlo en estado de servir al uso convenido y el inquilino debe restituirlo con el deterioro por uso normal (arts. 1201 y 1210 CCyC).
+
+RESCISIÓN ANTICIPADA: El inquilino puede resolver el contrato en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro calculado hasta la fecha de finalización pactada (art. 1221 CCyC).
+
+CESIÓN Y SUBLOCACIÓN: Prohibidas sin consentimiento previo y por escrito del propietario.
+
+FIRMAS: En Rosario, a los 20 días de febrero de 2025. Firmas en la página 2.

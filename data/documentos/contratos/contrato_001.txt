@@ -1,0 +1,35 @@
+# Ficha estructurada del contrato (la lee scripts/importar_datos.py antes de [[Pagina 1]])
+id: contrato_001
+inquilino_id: inquilino_001
+inmueble_id: inmueble_001
+fecha_inicio: 2025-01-01
+fecha_fin: 2027-01-01
+deposito_en_garantia: 280000
+alquiler_mensual: 280000
+expensas_a_cargo_del_inquilino: true
+comision_a_cargo_del_inquilino: true
+path_documento: contratos/contrato_001.txt
+pagina_firma: 2
+
+[[Pagina 1]]
+CONTRATO DE LOCACIÓN DE VIVIENDA
+PARTES: El propietario (locador) y el inquilino (locatario) identificado como inquilino_001 celebraron el presente contrato de locación de vivienda sobre el inmueble inmueble_001, ubicado en Av. Corrientes 1234, Ciudad Autónoma de Buenos Aires.
+
+PLAZO: Desde el 1 de enero de 2025 hasta el 1 de enero de 2027, conforme al artículo 1198 del Código Civil y Comercial.
+
+PRECIO: El alquiler mensual es de $280.000, pagadero por adelantado dentro de los primeros cinco días de cada mes. Las partes pactaron ajustes trimestrales según el índice de precios al consumidor (IPC) publicado por el INDEC, en los términos del artículo 1199 del CCyC.
+
+DEPÓSITO EN GARANTÍA: El inquilino entrega $280.000 en concepto de depósito de garantía, equivalente a un mes de alquiler. Será devuelto dentro de los treinta días corridos de la restitución del inmueble, previa verificación de su estado, según el artículo 1196 del CCyC.
+
+[[Pagina 2]]
+EXPENSAS: El inquilino paga las expensas habituales del edificio, fijadas en $45.000 mensuales, comprendiendo los gastos habituales de servicios normales y permanentes. Las expensas extraordinarias que no deriven de gastos habituales quedan exclusivamente a cargo del propietario, de acuerdo con el artículo 1209 del CCyC.
+
+COMISIÓN INMOBILIARIA: Las partes acuerdan que la comisión inmobiliaria por la operación, equivalente a $180.000 por única vez, queda a cargo del inquilino en los términos del presente contrato.
+
+CONSERVACIÓN Y MEJORAS: El propietario conserva el inmueble en estado apto para el uso convenido (art. 1201 CCyC). El inquilino restituye el inmueble al finalizar el contrato con el desgaste por uso normal (art. 1210).
+
+RESCISIÓN ANTICIPADA: El inquilino puede resolver el contrato en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro calculado hasta la fecha de finalización pactada (art. 1221 CCyC).
+
+CESIÓN Y SUBLOCACIÓN: Prohibidas sin consentimiento previo y por escrito del propietario (art. 1213 CCyC).
+
+FIRMAS: En la Ciudad Autónoma de Buenos Aires, a los 20 días de diciembre de 2024. Firma del locador y del locatario en la página 2.

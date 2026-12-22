@@ -1,0 +1,105 @@
+# Catálogo de inmuebles - fuente versionada de la tabla SQLite `inmuebles`.
+# Formato clave: valor. Cada bloque comienza con [[inmueble]].
+# Los montos están en pesos argentinos (ARS).
+# `impuesto_inmobiliario_anual` es un dato del propietario: se muestra en la ficha
+# pero no integra el costo mensual del inquilino.
+
+[[inmueble]]
+id: inmueble_001
+direccion: Av. Corrientes 1234
+ciudad: CABA
+precio_alquiler_mensual: 280000
+expensas_habituales_mensuales: 45000
+impuesto_inmobiliario_anual: 360000
+comision_inmobiliaria_una_vez: 180000
+disponible: true
+
+[[inmueble]]
+id: inmueble_002
+direccion: Calle Falsa 123
+ciudad: La Plata
+precio_alquiler_mensual: 180000
+expensas_habituales_mensuales: 30000
+impuesto_inmobiliario_anual: 240000
+comision_inmobiliaria_una_vez: 120000
+disponible: true
+
+[[inmueble]]
+id: inmueble_003
+direccion: San Martín 456
+ciudad: Rosario
+precio_alquiler_mensual: 220000
+expensas_habituales_mensuales: 40000
+impuesto_inmobiliario_anual: 300000
+comision_inmobiliaria_una_vez: 150000
+disponible: true
+
+[[inmueble]]
+id: inmueble_004
+direccion: Belgrano 789
+ciudad: Córdoba
+precio_alquiler_mensual: 200000
+expensas_habituales_mensuales: 35000
+impuesto_inmobiliario_anual: 280000
+comision_inmobiliaria_una_vez: 140000
+disponible: true
+
+[[inmueble]]
+id: inmueble_005
+direccion: Rivadavia 1010
+ciudad: Mendoza
+precio_alquiler_mensual: 170000
+expensas_habituales_mensuales: 28000
+impuesto_inmobiliario_anual: 220000
+comision_inmobiliaria_una_vez: 110000
+disponible: false
+
+[[inmueble]]
+id: inmueble_006
+direccion: 9 de Julio 2020
+ciudad: CABA
+precio_alquiler_mensual: 320000
+expensas_habituales_mensuales: 60000
+impuesto_inmobiliario_anual: 420000
+comision_inmobiliaria_una_vez: 240000
+disponible: true
+
+[[inmueble]]
+id: inmueble_007
+direccion: Córdoba 555
+ciudad: CABA
+precio_alquiler_mensual: 280000
+expensas_habituales_mensuales: 50000
+impuesto_inmobiliario_anual: 380000
+comision_inmobiliaria_una_vez: 210000
+disponible: true
+
+[[inmueble]]
+id: inmueble_008
+direccion: Mitre 300
+ciudad: La Plata
+precio_alquiler_mensual: 190000
+expensas_habituales_mensuales: 32000
+impuesto_inmobiliario_anual: 260000
+comision_inmobiliaria_una_vez: 130000
+disponible: true
+
+[[inmueble]]
+id: inmueble_009
+direccion: San Luis 777
+ciudad: Rosario
+precio_alquiler_mensual: 210000
+expensas_habituales_mensuales: 38000
+impuesto_inmobiliario_anual: 290000
+comision_inmobiliaria_una_vez: 160000
+disponible: true
+
+[[inmueble]]
+id: inmueble_010
+direccion: Lavalle 999
+ciudad: Córdoba
+precio_alquiler_mensual: 160000
+expensas_habituales_mensuales: 25000
+impuesto_inmobiliario_anual: 200000
+comision_inmobiliaria_una_vez: 100000
+disponible: true

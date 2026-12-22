@@ -9,11 +9,15 @@ class RepositoryPort(ABC):
     """Puerto de lectura/escritura de datos estructurados."""
 
     @abstractmethod
-    def obtener_inmueble(self, id: str) -> Inmueble | None:
+    def obtener_inmueble(self, inmueble_id: str) -> Inmueble | None:
         ...
 
     @abstractmethod
-    def obtener_contrato(self, id: str) -> Contrato | None:
+    def obtener_contrato(self, contrato_id: str) -> Contrato | None:
+        ...
+
+    @abstractmethod
+    def obtener_contrato_por_inmueble(self, inmueble_id: str) -> Contrato | None:
         ...
 
     @abstractmethod
@@ -21,17 +25,13 @@ class RepositoryPort(ABC):
         ...
 
     @abstractmethod
-    def obtener_visita(self, id: str) -> Visita | None:
-        ...
-
-    @abstractmethod
     def obtener_visitas_pendientes(self) -> list[Visita]:
         ...
 
     @abstractmethod
-    def aprobar_visita(self, id: str, por: str) -> Visita:
+    def aprobar_visita(self, visita_id: str, aprobado_por: str) -> Visita:
         ...
 
     @abstractmethod
-    def rechazar_visita(self, id: str, por: str) -> Visita:
+    def rechazar_visita(self, visita_id: str, aprobado_por: str) -> Visita:
         ...

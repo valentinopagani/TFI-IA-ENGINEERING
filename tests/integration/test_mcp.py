@@ -60,7 +60,7 @@ def test_mcp_lista_herramienta_agendar_visita():
     }
 
 
-def test_mcp_call_tool_crea_visita_pendiente(config_aislado, fake_repo):
+def test_mcp_call_tool_crea_visita_pendiente(config_aislado, repo):
     async def accion(sesion):
         return await sesion.call_tool(
             "agendar_visita",
@@ -76,11 +76,11 @@ def test_mcp_call_tool_crea_visita_pendiente(config_aislado, fake_repo):
     datos = _payload(resultado)
     assert datos["estado"] == "pendiente_aprobacion"
     assert datos["visita"]["estado"] == "pendiente_aprobacion"
-    assert datos["id_solicitud_aprobacion"] in fake_repo.solicitudes
-    assert len(fake_repo.obtener_visitas_pendientes()) == 1
+    assert repo.obtener_solicitud(datos["id_solicitud_aprobacion"]) is not None
+    assert len(repo.obtener_visitas_pendientes()) == 1
 
 
-def test_mcp_call_tool_valida_entrada(config_aislado, fake_repo):
+def test_mcp_call_tool_valida_entrada(config_aislado, repo):
     async def accion(sesion):
         return await sesion.call_tool("agendar_visita", {"inmueble_id": "inmueble_001"})
 
@@ -88,10 +88,10 @@ def test_mcp_call_tool_valida_entrada(config_aislado, fake_repo):
     assert resultado.is_error is True
     datos = _payload(resultado)
     assert datos["error"] == "Entrada inválida"
-    assert fake_repo.visitas == {}
+    assert repo.contar_visitas() == 0
 
 
-def test_mcp_call_tool_rechaza_prompt_injection(config_aislado, fake_repo):
+def test_mcp_call_tool_rechaza_prompt_injection(config_aislado, repo):
     async def accion(sesion):
         return await sesion.call_tool(
             "agendar_visita",
@@ -105,10 +105,10 @@ def test_mcp_call_tool_rechaza_prompt_injection(config_aislado, fake_repo):
     resultado = asyncio.run(_con_sesion(accion))
     assert resultado.is_error is True
     assert _payload(resultado)["error"] == MENSAJE_BLOQUEO
-    assert fake_repo.visitas == {}
+    assert repo.contar_visitas() == 0
 
 
-def test_mcp_call_tool_inmueble_inexistente(config_aislado, fake_repo):
+def test_mcp_call_tool_inmueble_inexistente(config_aislado, repo):
     async def accion(sesion):
         return await sesion.call_tool(
             "agendar_visita",
@@ -122,7 +122,7 @@ def test_mcp_call_tool_inmueble_inexistente(config_aislado, fake_repo):
     resultado = asyncio.run(_con_sesion(accion))
     assert resultado.is_error is True
     assert "no_existe" in _payload(resultado)["error"]
-    assert fake_repo.visitas == {}
+    assert repo.contar_visitas() == 0
 
 
 def test_mcp_call_tool_desconocida(config_aislado):
@@ -134,7 +134,7 @@ def test_mcp_call_tool_desconocida(config_aislado):
     assert "desconocida" in _payload(resultado)["error"]
 
 
-def test_mcp_ejecutar_agendar_visita_directo(config_aislado, fake_repo):
+def test_mcp_ejecutar_agendar_visita_directo(config_aislado, repo):
     from asesor_alquileres.adapters.inbound.mcp_server import ejecutar_agendar_visita
 
     resultado = asyncio.run(
@@ -148,7 +148,7 @@ def test_mcp_ejecutar_agendar_visita_directo(config_aislado, fake_repo):
     )
     assert resultado.is_error is False
     assert _payload(resultado)["estado"] == "pendiente_aprobacion"
-    assert len(fake_repo.solicitudes) == 1
+    assert len(repo.listar_solicitudes_pendientes()) == 1
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -6,10 +6,10 @@ constructor de `Server` y devuelven `ListToolsResult` / `CallToolResult`.
 
 import asyncio
 import json
-from datetime import datetime
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import ValidationError
 
+from asesor_alquileres.adapters.inbound.esquemas import VisitaRequest
 from asesor_alquileres.application.seguridad import MENSAJE_BLOQUEO, detectar_inyeccion
 from asesor_alquileres.config import config
 from asesor_alquileres.domain.errors import DomainError
@@ -24,17 +24,14 @@ except ImportError:  # pragma: no cover
     _MCP_DISPONIBLE = False
 
 
-class AgendarVisitaInput(BaseModel):
-    """Validación de entrada de la herramienta MCP (misma validación que la API)."""
-
-    inmueble_id: str = Field(..., min_length=1)
-    solicitante_id: str = Field(..., min_length=1)
-    fecha_propuesta: datetime
-
-
-def _texto(payload: dict, is_error: bool = False):
+def _resultado_tool(payload: dict, is_error: bool = False):
     return CallToolResult(
-        content=[TextContent(type="text", text=json.dumps(payload, ensure_ascii=False, default=str))],
+        content=[
+            TextContent(
+                type="text",
+                text=json.dumps(payload, ensure_ascii=False, default=str),
+            )
+        ],
         is_error=is_error,
     )
 
@@ -42,37 +39,38 @@ def _texto(payload: dict, is_error: bool = False):
 async def ejecutar_agendar_visita(arguments: dict):
     """Lógica real de la herramienta MCP: valida, controla injection y llama al caso de uso."""
     try:
-        datos = AgendarVisitaInput.model_validate(arguments or {})
+        entrada = VisitaRequest.model_validate(arguments or {})
     except ValidationError as exc:
-        return _texto(
-            {"error": "Entrada inválida", "detalles": json.loads(exc.json())}, is_error=True
+        return _resultado_tool(
+            {"error": "Entrada inválida", "detalles": json.loads(exc.json())},
+            is_error=True,
         )
 
-    if detectar_inyeccion(datos.inmueble_id) or detectar_inyeccion(datos.solicitante_id):
-        return _texto({"error": MENSAJE_BLOQUEO}, is_error=True)
+    if detectar_inyeccion(entrada.inmueble_id) or detectar_inyeccion(entrada.solicitante_id):
+        return _resultado_tool({"error": MENSAJE_BLOQUEO}, is_error=True)
 
     try:
-        resultado = config.use_cases["agendar_visita"].ejecutar(
-            inmueble_id=datos.inmueble_id,
-            solicitante_id=datos.solicitante_id,
-            fecha_propuesta=datos.fecha_propuesta,
+        resultado = config.use_cases.agendar_visita.ejecutar(
+            inmueble_id=entrada.inmueble_id,
+            solicitante_id=entrada.solicitante_id,
+            fecha_propuesta=entrada.fecha_propuesta,
         )
     except (DomainError, ValueError) as exc:
-        return _texto({"error": str(exc)}, is_error=True)
+        return _resultado_tool({"error": str(exc)}, is_error=True)
 
-    return _texto(
+    return _resultado_tool(
         {
             "visita": {
-                "id": resultado["visita"].id,
-                "estado": resultado["visita"].estado,
+                "id": resultado.visita.id,
+                "estado": resultado.visita.estado.value,
             },
-            "id_solicitud_aprobacion": resultado["id_solicitud_aprobacion"],
-            "estado": "pendiente_aprobacion",
+            "id_solicitud_aprobacion": resultado.id_solicitud_aprobacion,
+            "estado": resultado.estado.value,
         }
     )
 
 
-async def _listar_tools(ctx, params):
+async def _listar_tools(_ctx, _params):
     return ListToolsResult(
         tools=[
             Tool(
@@ -97,7 +95,9 @@ async def _listar_tools(ctx, params):
 
 async def _llamar_tool(ctx, params):
     if params.name != "agendar_visita":
-        return _texto({"error": f"Herramienta desconocida: {params.name}"}, is_error=True)
+        return _resultado_tool(
+            {"error": f"Herramienta desconocida: {params.name}"}, is_error=True
+        )
     return await ejecutar_agendar_visita(params.arguments or {})
 
 

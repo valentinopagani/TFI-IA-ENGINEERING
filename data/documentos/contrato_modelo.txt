@@ -1,41 +1,41 @@
 [[Pagina 1]]
-CONTRATO MODELO DE ALQUILER URBANO DE VIVIENDA
-Cláusulas tipo para contratos de locación
+CONTRATO MODELO DE LOCACIÓN DE VIVIENDA
+Cláusulas tipo alineadas con el CCyC vigente 2026 (arts. 1187 a 1226)
 
 CLÁUSULA PRIMERA - PARTES
-Por una parte, el propietario (locador) y, por la otra, el inquilino (locatario), acuerdan celebrar el presente contrato de locación de vivienda bajo las siguientes condiciones:
+El propietario (locador) y el inquilino (locatario) identificados en el encabezado celebran el presente contrato de locación de vivienda.
 
 CLÁUSULA SEGUNDA - OBJETO
-Se loca el inmueble ubicado en [dirección], ciudad de [ciudad], destinado exclusivamente a vivienda de familia del inquilino y su grupo familiar.
+Se loca el inmueble ubicado en [dirección], ciudad de [ciudad], destinado exclusivamente a vivienda del inquilino y su grupo familiar (arts. 1194 y 1205 CCyC).
 
 CLÁUSULA TERCERA - DURACIÓN
-El presente contrato tendrá una duración de tres (3) años a contar desde el [fecha_inicio] hasta el [fecha_fin]. Vencido dicho plazo, se prorrogará automáticamente por igual período salvo notificación en contrario con sesenta (60) días de anticipación.
+El plazo será el libremente pactado por las partes, desde el [fecha_inicio] hasta el [fecha_fin] (art. 1198 CCyC). Si no se hubiera fijado plazo, la locación de vivienda permanente se entiende celebrada por dos (2) años. El plazo máximo es de veinte (20) años para vivienda (art. 1197).
 
 [[Pagina 2]]
-CLÁUSULA CUARTA - PRECIO Y FORMA DE PAGO
-El alquiler mensual es de $[monto], pagadero en los primeros cinco (5) días de cada mes. El ajuste se realizará cada seis (6) meses conforme al índice pactado.
+CLÁUSULA CUARTA - PRECIO Y AJUSTE
+El alquiler mensual es de $[monto], pagadero dentro de los primeros cinco días de cada mes. Las partes podrán pactar ajustes con la periodicidad y el índice que acuerden, público o privado, en la misma moneda del contrato (art. 1199 CCyC).
 
 CLÁUSULA QUINTA - DEPÓSITO EN GARANTÍA
-El inquilino deposita la suma de $[monto] a título de depósito en garantía, equivalente a un mes de alquiler. Dicho depósito será devuelto al finalizar el contrato dentro de los treinta (30) días, descontando únicamente daños al inmueble. Queda expresamente prohibido deducir el depósito del último mes de alquiler.
+El inquilino entrega $[monto] en concepto de depósito en garantía. Las partes acuerdan libremente su monto, moneda y forma de devolución (art. 1196 CCyC). La devolución se hará dentro de los treinta días corridos de la restitución, con las deducciones expresamente pactadas.
 
 CLÁUSULA SEXTA - EXPENSAS
-Las expensas ordinarias del edificio son a cargo del propietario, salvo que se pacte expresamente lo contrario por escrito. Las expensas extraordinarias son siempre a cargo del propietario.
+El inquilino solo abonará las expensas habituales del edificio, entendidas como los gastos de servicios normales y permanentes, sean ordinarios o extraordinarios. Las expensas extraordinarias no habituales quedan a cargo del propietario (art. 1209 CCyC).
 
-CLÁUSULA SÉPTIMA - IMPUESTOS
-El impuesto inmobiliario anual es a cargo del propietario.
+CLÁUSULA SÉPTIMA - IMPUESTOS Y CARGAS
+El impuesto inmobiliario y las cargas que gravan la cosa son a cargo del propietario. El inquilino paga las cargas y contribuciones originadas en el destino o la actividad que desarrolla (art. 1209 CCyC).
 
 [[Pagina 3]]
 CLÁUSULA OCTAVA - COMISIÓN INMOBILIARIA
-La comisión por la operación de alquiler, equivalente al [porcentaje]% de un año de alquiler, es a cargo del propietario salvo pacto en contrario.
+La comisión por la operación de alquiler, equivalente a $[monto] por única vez, queda a cargo de [propietario/inquilino] según lo pactado en este contrato.
 
-CLÁUSULA NOVENA - USO DEL INMUEBLE
-El inquilino se obliga a hacer un uso razonable del inmueble, responder por los daños que cause por culpa o negligencia, y comunicar al propietario cualquier necesidad de reparación.
+CLÁUSULA NOVENA - CONSERVACIÓN, USO Y REPARACIONES
+El propietario conserva el inmueble en estado de servir al uso convenido y realiza a su cargo las reparaciones por deterioro no imputable al inquilino (art. 1201 CCyC). El inquilino mantiene la cosa, avisa las reparaciones necesarias y responde por los daños causados por su culpa o negligencia (arts. 1206 y 1207 CCyC).
 
-CLÁUSULA DÉCIMA - FINALIZACIÓN
-Al finalizar el contrato, el inquilino devolverá el inmueble en el estado en que lo recibió, salvo el deterioro por el uso normal.
+CLÁUSULA DÉCIMA - RESCISIÓN ANTICIPADA
+El inquilino puede resolver el contrato en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro, calculado desde la notificación hasta la fecha de finalización pactada (art. 1221 CCyC).
 
 CLÁUSULA DÉCIMA PRIMERA - CESIÓN Y SUBLOCACIÓN
-El inquilino no podrá ceder el contrato ni sublocar el inmueble sin el consentimiento previo y por escrito del propietario.
+La cesión requiere los requisitos de los arts. 1636 y siguientes. La sublocación se rige por el art. 1214 CCyC y puede prohibirse o condicionarse por escrito.
 
-CLÁUSULA DÉCIMA SEGUNDA - INGRESO DEL PROPIETARIO
-El propietario no podrá ingresar al inmueble sin consentimiento del inquilino, salvo en caso de urgencia o reparaciones necesarias con preaviso razonable.
+CLÁUSULA DÉCIMA SEGUNDA - RESTITUCIÓN Y DESALOJO
+Al finalizar, el inquilino restituye el inmueble con el desgaste por uso normal (art. 1210 CCyC). Si continúa en la tenencia, la locación sigue en los mismos términos hasta que cualquiera de las partes la dé por concluida por comunicación fehaciente (art. 1218 CCyC). Para el desalojo por falta de pago en vivienda se aplica el art. 1222 CCyC.

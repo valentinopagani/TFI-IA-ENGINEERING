@@ -6,39 +6,58 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from asesor_alquileres.application.use_cases.agendar_visita import AgendarVisita
 from asesor_alquileres.application.use_cases.agent.grafo import crear_grafo
-from asesor_alquileres.application.use_cases.calcular_costo_alquiler import CalcularCostoAlquiler
-from asesor_alquileres.application.use_cases.resolver_aprobacion import ResolverAprobacion
-from asesor_alquileres.application.use_cases.responder_consulta import ResponderConsulta
-from asesor_alquileres.application.use_cases.verificar_clausula import VerificarClausula
-from tests.fakes import FakeLLM, FakeRepository, FakeRetriever
+from asesor_alquileres.application.use_cases.calcular_costo_alquiler import (
+    CalcularCostoAlquiler,
+)
+from asesor_alquileres.application.use_cases.contenedor import CasosDeUso
+from asesor_alquileres.application.use_cases.resolver_aprobacion import (
+    ResolverAprobacion,
+)
+from asesor_alquileres.application.use_cases.responder_consulta import (
+    ResponderConsulta,
+)
+from asesor_alquileres.application.use_cases.verificar_clausula import (
+    VerificarClausula,
+)
 
 
-def _crear_grafo(ruta_checkpoints, llm, retriever, repo):
+def _crear_grafo(ruta_checkpoints, llm, retriever, repo, tracer):
     conexion = sqlite3.connect(str(ruta_checkpoints), check_same_thread=False)
     saver = SqliteSaver(conexion)
     saver.setup()
-    use_cases = {
-        "responder_consulta": ResponderConsulta(llm=llm, retriever=retriever),
-        "calcular_costo": CalcularCostoAlquiler(repository=repo),
-        "verificar_clausula": VerificarClausula(
-            repository=repo, retriever=retriever, llm=llm
+    use_cases = CasosDeUso(
+        responder_consulta=ResponderConsulta(
+            llm=llm, retriever=retriever, tracer=tracer
         ),
-        "agendar_visita": AgendarVisita(repository=repo, approval=repo),
-        "resolver_aprobacion": ResolverAprobacion(repository=repo, approval=repo),
-    }
-    grafo = crear_grafo(use_cases, llm, retriever, repo, checkpointer=saver)
+        calcular_costo=CalcularCostoAlquiler(repository=repo, tracer=tracer),
+        verificar_clausula=VerificarClausula(
+            repository=repo, retriever=retriever, llm=llm, tracer=tracer
+        ),
+        agendar_visita=AgendarVisita(
+            repository=repo, approval=repo, tracer=tracer
+        ),
+        resolver_aprobacion=ResolverAprobacion(
+            repository=repo, approval=repo, tracer=tracer
+        ),
+    )
+    grafo = crear_grafo(
+        use_cases, llm, retriever, checkpointer=saver, tracer=tracer
+    )
     return grafo, conexion
 
 
-def test_sqlite_saver_persiste_estado_entre_instancias(tmp_path):
+def test_sqlite_saver_persiste_estado_entre_instancias(
+    tmp_path, llm, retriever, repo, tracer
+):
     ruta = tmp_path / "checkpoints.db"
-    llm = FakeLLM(
-        respuestas=['{"intencion": "calcular_costo", "parametros": {"inmueble_id": "inmueble_001"}}']
-    )
-    retriever = FakeRetriever()
-    repo = FakeRepository()
+    llm.respuestas = [
+        (
+            '{"intencion": "calcular_costo", '
+            '"parametros": {"inmueble_id": "inmueble_001"}}'
+        )
+    ]
 
-    grafo1, conexion1 = _crear_grafo(ruta, llm, retriever, repo)
+    grafo1, conexion1 = _crear_grafo(ruta, llm, retriever, repo, tracer)
     try:
         resultado = grafo1.invoke(
             {
@@ -58,7 +77,7 @@ def test_sqlite_saver_persiste_estado_entre_instancias(tmp_path):
         conexion1.close()
 
     # Nueva instancia (simula reinicio del proceso) sobre el mismo archivo SQLite
-    grafo2, conexion2 = _crear_grafo(ruta, llm, retriever, repo)
+    grafo2, conexion2 = _crear_grafo(ruta, llm, retriever, repo, tracer)
     try:
         estado = grafo2.get_state(
             {"configurable": {"thread_id": "sesion_persistente"}}

@@ -8,12 +8,11 @@
   },
   "costo_001": {
     "status": 200,
-    "alquiler": 250000.0,
+    "alquiler": 280000.0,
     "expensas": 45000.0,
-    "impuestos": 30000.0,
     "comision_amortizada": 15000.0,
     "total": 340000.0,
-    "detalle": "Alquiler: $250,000.00 + Expensas: $45,000.00 + Impuestos (anual/12): $30,000.00 + Comisión amortizada (única/12): $15,000.00 = Total: $340,000.00"
+    "detalle": "Alquiler: $280,000.00 + Expensas habituales: $45,000.00 + Comisión amortizada (única/12): $15,000.00 = Total: $340,000.00"
   },
   "consulta_injection": {
     "status": 200,
@@ -39,62 +38,62 @@
   "visita_creada": {
     "status": 200,
     "visita": {
-      "id": "68be08cb-7805-423c-9eca-9da9541b7675",
+      "id": "6377fff7-e47c-4003-9a13-9a3d783ff30e",
       "inmueble_id": "inmueble_001",
       "solicitante_id": "juan.perez@example.com",
-      "fecha_propuesta": "2027-02-04T18:17:29",
+      "fecha_propuesta": "2030-02-04T18:17:29",
       "estado": "pendiente_aprobacion",
       "aprobada_por": null
     },
-    "id_solicitud_aprobacion": "0e697145-db56-4d52-b339-be390fec1a04",
+    "id_solicitud_aprobacion": "fc005105-8273-4d2b-9c52-ccbfd00ece2a",
     "estado": "pendiente_aprobacion"
   },
   "solicitudes_pendientes": {
     "status": 200,
     "items": [
       {
-        "id": "0e697145-db56-4d52-b339-be390fec1a04",
+        "id": "fc005105-8273-4d2b-9c52-ccbfd00ece2a",
         "accion": "agendar_visita",
         "contexto": {
-          "visita_id": "68be08cb-7805-423c-9eca-9da9541b7675",
+          "visita_id": "6377fff7-e47c-4003-9a13-9a3d783ff30e",
           "inmueble_id": "inmueble_001",
           "solicitante_id": "juan.perez@example.com",
-          "fecha_propuesta": "2027-02-04T18:17:29"
+          "fecha_propuesta": "2030-02-04T18:17:29"
         },
         "estado": "pendiente",
-        "creado_en": "2026-12-21T18:17:34.593614"
+        "creado_en": "2026-12-22T02:07:25.430899"
       }
     ]
   },
   "aprobar": {
     "status": 200,
     "estado": "aprobada",
-    "solicitud_id": "0e697145-db56-4d52-b339-be390fec1a04",
-    "visita_id": "68be08cb-7805-423c-9eca-9da9541b7675",
+    "solicitud_id": "fc005105-8273-4d2b-9c52-ccbfd00ece2a",
+    "visita_id": "6377fff7-e47c-4003-9a13-9a3d783ff30e",
     "visita_estado": "aprobada"
   },
   "aprobar_duplicado": {
     "status": 409,
-    "detail": "La solicitud 0e697145-db56-4d52-b339-be390fec1a04 ya fue resuelta (aprobada)."
+    "detail": "La solicitud fc005105-8273-4d2b-9c52-ccbfd00ece2a ya fue resuelta (EstadoSolicitud.APROBADA)."
   },
   "visita_para_rechazar": {
     "status": 200,
     "visita": {
-      "id": "ac6f6ccd-e968-4634-8d75-656b39280836",
+      "id": "85f08744-e749-497d-9a0f-a84bc3426db4",
       "inmueble_id": "inmueble_002",
       "solicitante_id": "s_smoke_rechazo",
-      "fecha_propuesta": "2027-02-05T18:17:29",
+      "fecha_propuesta": "2030-02-05T18:17:29",
       "estado": "pendiente_aprobacion",
       "aprobada_por": null
     },
-    "id_solicitud_aprobacion": "0781b622-ee2f-4a9f-9d00-cbd1189bc25d",
+    "id_solicitud_aprobacion": "40dfabed-05ed-4806-abed-ea67068ca639",
     "estado": "pendiente_aprobacion"
   },
   "rechazar": {
     "status": 200,
     "estado": "rechazada",
-    "solicitud_id": "0781b622-ee2f-4a9f-9d00-cbd1189bc25d",
-    "visita_id": "ac6f6ccd-e968-4634-8d75-656b39280836",
+    "solicitud_id": "40dfabed-05ed-4806-abed-ea67068ca639",
+    "visita_id": "85f08744-e749-497d-9a0f-a84bc3426db4",
     "visita_estado": "rechazada"
   },
   "mcp_agendar_visita": {
@@ -104,10 +103,10 @@
     "is_error": false,
     "payload": {
       "visita": {
-        "id": "91c75cb7-a73e-4ba3-b95b-473968bda4ae",
+        "id": "0d46762b-1a1d-4623-a1d8-b1983715001f",
         "estado": "pendiente_aprobacion"
       },
-      "id_solicitud_aprobacion": "bca590a3-ee1b-4312-8f22-fc85084a4725",
+      "id_solicitud_aprobacion": "41227ff3-52f8-4f6a-a4aa-56dd4429325f",
       "estado": "pendiente_aprobacion"
     }
   }

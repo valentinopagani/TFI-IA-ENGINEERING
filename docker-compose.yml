@@ -5,7 +5,12 @@ x-entorno-comun: &entorno-comun
   LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
   EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
   TRAZAS_HABILITADAS: ${TRAZAS_HABILITADAS:-true}
+  PROYECTO_DIR: /app
+  DATOS_DIR: /app/data
   DB_PATH: /app/data/datos.db
+  INDEX_DIR: /app/data/index
+  TRAZAS_PATH: /app/data/trazas.jsonl
+  CHECKPOINTS_PATH: /app/data/checkpoints.db
   FASTEMBED_CACHE_DIR: /app/data/fastembed_cache
   # La trazabilidad del proyecto es local (data/trazas.jsonl); no se usa LangSmith
   LANGCHAIN_TRACING_V2: "false"
@@ -14,9 +19,16 @@ x-entorno-comun: &entorno-comun
 x-volumenes-comun: &volumenes-comun
   - ./data:/app/data
 
+# La imagen corre como usuario no root con el UID/GID del host (por defecto 1000)
+x-build-comun: &build-comun
+  context: .
+  args:
+    UID: ${APP_UID:-1000}
+    GID: ${APP_GID:-1000}
+
 services:
   init:
-    build: .
+    build: *build-comun
     image: asesor-alquileres:latest
     command: ["python", "scripts/inicializar.py"]
     environment: *entorno-comun
@@ -24,7 +36,7 @@ services:
     restart: "no"
 
   api:
-    build: .
+    build: *build-comun
     image: asesor-alquileres:latest
     ports:
       - "8000:8000"
@@ -45,9 +57,9 @@ services:
       retries: 6
       start_period: 90s
 
-  # Servidor MCP por stdio (se usa con: docker compose --profile mcp run --rm mcp)
+  # Servidor MCP por stdio (se usa con: docker compose --profile mcp run --rm -T mcp)
   mcp:
-    build: .
+    build: *build-comun
     image: asesor-alquileres:latest
     command: ["python", "-m", "asesor_alquileres.adapters.inbound.mcp_server"]
     environment: *entorno-comun
@@ -55,4 +67,5 @@ services:
     stdin_open: true
     profiles: ["mcp"]
     depends_on:
-      - api
+      init:
+        condition: service_completed_successfully

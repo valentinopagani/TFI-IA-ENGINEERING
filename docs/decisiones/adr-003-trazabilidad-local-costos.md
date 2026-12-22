@@ -22,4 +22,4 @@ La consigna pide trazas con análisis (pasos del agente, latencia, costo), contr
 
 ## Consecuencias
 - Positivas: cero costo/cuota por observabilidad, funciona offline y en Docker sin credenciales extra, el formato es fácil de inspeccionar y de agregar.
-- Negativas: no hay UI de trazas ni correlación distribuida; el archivo crece sin rotación (para un TFI es suficiente, en producción habría que rotarlo o enviarlo a un colector); el costo de modelos gratuitos es 0 y el de modelos desconocidos también se estima en 0, por lo que la estimación de costo solo es exacta para los modelos listados en `PRECIOS_POR_1000`.
+- Negativas: no hay UI de trazas ni correlación distribuida; el archivo crece sin rotación (para un TFI es suficiente, en producción habría que rotarlo o enviarlo a un colector); el costo de modelos gratuitos es 0 y el de modelos desconocidos también se estima en 0, por lo que la estimación de costo solo es exacta para los modelos listados en `PRECIOS_LLM_POR_1000` y `PRECIOS_EMBEDDING_POR_1000` (`application/costos.py`).

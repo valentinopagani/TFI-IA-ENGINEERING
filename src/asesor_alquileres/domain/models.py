@@ -2,7 +2,31 @@
 
 from dataclasses import dataclass
 from datetime import date, datetime
+from enum import Enum
 from typing import Any
+
+
+class EstadoVisita(str, Enum):
+    """Estados posibles de una visita."""
+
+    PENDIENTE_APROBACION = "pendiente_aprobacion"
+    APROBADA = "aprobada"
+    RECHAZADA = "rechazada"
+    REALIZADA = "realizada"
+
+
+class EstadoSolicitud(str, Enum):
+    """Estados posibles de una solicitud de aprobación humana."""
+
+    PENDIENTE = "pendiente"
+    APROBADA = "aprobada"
+    RECHAZADA = "rechazada"
+
+
+class AccionAprobacion(str, Enum):
+    """Acciones de escritura que requieren aprobación humana."""
+
+    AGENDAR_VISITA = "agendar_visita"
 
 
 @dataclass(frozen=True)
@@ -11,9 +35,9 @@ class Inmueble:
     direccion: str
     ciudad: str
     precio_alquiler_mensual: float
-    expensas_mensuales: float
+    expensas_habituales_mensuales: float
     impuesto_inmobiliario_anual: float
-    comision_inmobiliaria_una_vez: float  # se amortiza en 12 meses
+    comision_inmobiliaria_una_vez: float
     disponible: bool
 
 
@@ -27,7 +51,8 @@ class Contrato:
     deposito_en_garantia: float
     alquiler_mensual: float
     expensas_a_cargo_del_inquilino: bool
-    path_documento: str   # ruta al PDF/DOCX del contrato firmado
+    comision_a_cargo_del_inquilino: bool
+    path_documento: str   # ruta relativa al documento del contrato
     pagina_firma: int
 
 
@@ -37,7 +62,7 @@ class Visita:
     inmueble_id: str
     solicitante_id: str
     fecha_propuesta: datetime
-    estado: str  # pendiente_aprobacion, aprobada, rechazada, realizada
+    estado: EstadoVisita
     aprobada_por: str | None = None
 
 
@@ -45,7 +70,6 @@ class Visita:
 class CostoMensual:
     alquiler: float
     expensas: float
-    impuestos: float
     comision_amortizada: float
     total: float
     detalle: str
@@ -56,13 +80,13 @@ class SolicitudAprobacion:
     """Solicitud de confirmación humana para una acción de escritura."""
 
     id: str
-    accion: str
+    accion: AccionAprobacion
     contexto: dict[str, Any]
-    estado: str  # pendiente, aprobada, rechazada
+    estado: EstadoSolicitud
     creado_en: datetime
     resuelta_por: str | None = None
     resuelta_en: datetime | None = None
 
     @property
     def pendiente(self) -> bool:
-        return self.estado == "pendiente"
+        return self.estado == EstadoSolicitud.PENDIENTE

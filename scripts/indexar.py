@@ -6,7 +6,6 @@ su documento y número de página para las citas.
 """
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -75,11 +74,12 @@ def chunkear_pagina(
 def construir_chunks(corpus_dir: str = CORPUS_DIR) -> list[dict]:
     """Recorre el corpus en orden, pagina cada documento y devuelve todos los chunks."""
     todos: list[dict] = []
-    for nombre in sorted(os.listdir(corpus_dir)):
-        ruta = os.path.join(corpus_dir, nombre)
-        if not os.path.isfile(ruta):
+    raiz = Path(corpus_dir)
+    for ruta in sorted(raiz.rglob("*.txt")):
+        if not ruta.is_file():
             continue
-        texto = leer_documento(ruta)
+        nombre = ruta.relative_to(raiz).as_posix()
+        texto = leer_documento(str(ruta))
         for numero, contenido in paginar(texto):
             todos.extend(chunkear_pagina(contenido, documento=nombre, pagina=numero))
     return todos

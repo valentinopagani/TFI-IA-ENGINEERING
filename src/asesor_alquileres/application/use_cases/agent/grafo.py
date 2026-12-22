@@ -1,11 +1,17 @@
 """Grafo LangGraph del agente: estado, nodos, ruteo condicional y checkpointer."""
 
 import time
+from collections.abc import Callable
+from functools import wraps
 from typing import Any
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from asesor_alquileres.application.ports.llm_port import LLMPort
+from asesor_alquileres.application.ports.retriever_port import RetrieverPort
+from asesor_alquileres.application.ports.tracer_port import TracerPort
+from asesor_alquileres.application.tracer_nulo import NullTracer
 from asesor_alquileres.application.use_cases.agent.nodes import (
     nodo_human_in_loop,
     nodo_responder,
@@ -18,9 +24,10 @@ from asesor_alquileres.application.use_cases.agent.routes import (
     ruta_despues_tools_ejecutor,
 )
 from asesor_alquileres.application.use_cases.agent.state import AgentState
+from asesor_alquileres.application.use_cases.contenedor import CasosDeUso
 
 
-def _metadata_nodo(state: dict, resultado: dict | None) -> dict[str, Any]:
+def _metadata_nodo(state: AgentState, resultado: dict[str, Any] | None) -> dict[str, Any]:
     """Resumen breve para la traza de cada nodo (el tracer enmascara PII)."""
     meta: dict[str, Any] = {}
     if state.get("intencion"):
@@ -37,56 +44,66 @@ def _metadata_nodo(state: dict, resultado: dict | None) -> dict[str, Any]:
     return meta
 
 
-def _con_traza(nombre: str, funcion, tracer):
+def _con_traza(
+    nombre: str,
+    funcion: Callable[[AgentState], dict[str, Any]],
+    tracer: TracerPort,
+) -> Any:
     """Envuelve un nodo para medir su latencia y registrar un paso en el tracer."""
 
-    def _nodo(state: dict):
+    @wraps(funcion)
+    def _nodo(state: AgentState) -> dict[str, Any]:
         t0 = time.perf_counter()
         resultado = funcion(state)
-        if tracer:
-            tracer.registrar_paso(
-                f"agente.{nombre}",
-                (time.perf_counter() - t0) * 1000,
-                metadata=_metadata_nodo(state, resultado),
-            )
+        tracer.registrar_paso(
+            f"agente.{nombre}",
+            (time.perf_counter() - t0) * 1000,
+            metadata=_metadata_nodo(state, resultado),
+        )
         return resultado
 
     return _nodo
 
 
 def crear_grafo(
-    use_cases: dict[str, Any],
-    llm,
-    retriever,
-    approval_port,
+    use_cases: CasosDeUso,
+    llm: LLMPort,
+    retriever: RetrieverPort,
     checkpointer: Any | None = None,
-    tracer: Any | None = None,
+    tracer: TracerPort | None = None,
 ):
     """Construye y compila el grafo del agente.
 
     Si no se pasa checkpointer se usa MemorySaver (útil en tests); en producción
     `config.py` inyecta un SqliteSaver para persistir el estado por `thread_id`.
     """
+    tracer_efectivo = tracer or NullTracer()
     grafo = StateGraph(AgentState)
 
-    grafo.add_node("router", _con_traza("router", lambda state: nodo_router(state, llm), tracer))
     grafo.add_node(
-        "retriever", _con_traza("retriever", lambda state: nodo_retriever(state, retriever), tracer)
+        "router", _con_traza("router", lambda state: nodo_router(state, llm), tracer_efectivo)
+    )
+    grafo.add_node(
+        "retriever",
+        _con_traza("retriever", lambda state: nodo_retriever(state, retriever), tracer_efectivo),
     )
     grafo.add_node(
         "tools_ejecutor",
         _con_traza(
-            "tools_ejecutor", lambda state: nodo_tools_ejecutor(state, use_cases), tracer
+            "tools_ejecutor",
+            lambda state: nodo_tools_ejecutor(state, use_cases),
+            tracer_efectivo,
         ),
     )
     grafo.add_node(
         "human_in_loop",
         _con_traza(
-            "human_in_loop", lambda state: nodo_human_in_loop(state, approval_port), tracer
+            "human_in_loop", lambda state: nodo_human_in_loop(state), tracer_efectivo
         ),
     )
     grafo.add_node(
-        "responder", _con_traza("responder", lambda state: nodo_responder(state, llm), tracer)
+        "responder",
+        _con_traza("responder", lambda state: nodo_responder(state, llm), tracer_efectivo),
     )
 
     grafo.add_edge(START, "router")

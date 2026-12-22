@@ -1,15 +1,15 @@
 # Imagen propia
 .git
 .env
+**/.env
 .venv
-__pycache__
-*.py[cod]
-*.egg-info
-.pytest_cache
-.mypy_cache
-.ruff_cache
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
 .claude
-.txt
 
 # Datos generados localmente (se reconstruyen con scripts/inicializar.py)
 data/index

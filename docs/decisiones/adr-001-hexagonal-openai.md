@@ -12,7 +12,7 @@ Se adopta arquitectura hexagonal (puertos y adaptadores) con `config.py` como co
 - `domain/` (`models.py`, `errors.py`): dataclasses inmutables y errores de negocio; **cero imports externos** (solo stdlib).
 - `application/ports/`: interfaces ABC (`LLMPort`, `RetrieverPort`, `RepositoryPort`, `ApprovalPort`, `TracerPort`).
 - `application/use_cases/` y `application/seguridad.py` / `pii.py`: lógica pura que depende solo de stdlib, dominio y puertos. La única excepción deliberada es el paquete `application/use_cases/agent/`, que importa `langgraph` y `langchain_core` porque el grafo con estado es el requisito explícito; queda aislado detrás de `AgenteConversacional`.
-- `adapters/outbound/`: `OpenAILLM` (API compatible con OpenAI; OpenAI u OpenRouter), `LocalEmbeddings` (fastembed ONNX), `FaissBm25Retriever`, `SqliteRepository` (implementa `RepositoryPort` y `ApprovalPort`) y `Tracer` (JSONL).
+- `adapters/outbound/`: `OpenAILLM` (API compatible con OpenAI; OpenAI u OpenRouter), `LocalEmbeddings` (fastembed ONNX), `FaissBm25Retriever`, `SqliteRepository` (implementa `RepositoryPort` y `ApprovalPort`), `importador_txt` (sincroniza SQLite desde los `.txt` versionados) y `Tracer` (JSONL).
 - `adapters/inbound/`: API FastAPI y servidor MCP (`agendar_visita`), ambos delegan en los mismos casos de uso.
 - `config.py` construye e inyecta los adaptadores concretos y compila el grafo.
 

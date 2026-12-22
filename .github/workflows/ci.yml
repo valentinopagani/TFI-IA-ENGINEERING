@@ -44,6 +44,9 @@ jobs:
         run: docker build -t asesor-alquileres .
 
       - name: Smoke test con docker compose
+        env:
+          # Clave dummy con prefijo sk-or-: usa embeddings locales (fastembed), sin llamar a OpenRouter
+          OPENAI_API_KEY: sk-or-ci-dummy
         run: |
           docker compose up -d --build
           # La primera carga del modelo de embeddings local puede tardar ~1-2 min
@@ -52,8 +55,16 @@ jobs:
             sleep 2
           done
           echo "--- /salud ---"
-          curl -sf http://localhost:8000/salud
+          curl -sf http://localhost:8000/salud | tee /tmp/salud.json
           echo
+          python3 - <<'PY'
+          import json
+          salud = json.load(open("/tmp/salud.json"))
+          assert salud["estado"] == "ok", salud
+          assert salud["rag_cargado"] is True, salud
+          assert salud["agente_listo"] is True, salud
+          assert salud["proveedor_llm"] == "openrouter", salud
+          PY
           echo "--- /costo ---"
           curl -sf -X POST http://localhost:8000/costo \
             -H 'Content-Type: application/json' \
@@ -61,7 +72,17 @@ jobs:
           echo
           test "$(curl -sf -X POST http://localhost:8000/costo \
             -H 'Content-Type: application/json' \
-            -d '{"inmueble_id":"inmueble_001"}' | python -c 'import json,sys; print(json.load(sys.stdin)["total"])')" = "340000.0"
+            -d '{"inmueble_id":"inmueble_001"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["total"])')" = "340000.0"
+          echo "--- /consulta fuera de corpus (sin LLM) ---"
+          curl -sf -X POST http://localhost:8000/consulta \
+            -H 'Content-Type: application/json' \
+            -d '{"pregunta":"¿Cuál es la receta de la tortilla de papas?"}' > /tmp/consulta.json
+          python3 - <<'PY'
+          import json
+          consulta = json.load(open("/tmp/consulta.json"))
+          assert consulta["citas"] == [], consulta
+          assert "No encontré información" in consulta["respuesta"], consulta
+          PY
           docker compose ps
           docker compose logs --tail=50
 

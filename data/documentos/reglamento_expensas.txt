@@ -2,18 +2,24 @@
 REGLAMENTO DE EXPENSAS DE EDIFICIO MODELO
 Gastos comunes y distribución entre propietarios e inquilinos
 
-1. EXPENSAS ORDINARIAS
-Incluyen: limpieza de áreas comunes, energía de escaleras y pasillos, agua del tanque central, seguro del edificio, sueldo del portero, mantenimiento de ascensores. Estas expensas son pagadas mensualmente por el propietario del inmueble, salvo que el contrato de alquiler establezca expresamente que son a cargo del inquilino.
+1. EXPENSAS HABITUALES
+Incluyen los gastos de servicios normales y permanentes a disposición de las unidades: limpieza de áreas comunes, energía de escaleras y pasillos, agua del tanque central, seguro del edificio, sueldo del personal de portería y mantenimiento de ascensores. El contrato puede ponerlas a cargo del inquilino, en los términos del artículo 1209 del CCyC.
 
-2. EXPENSAS EXTRAORDINARIAS
-Incluyen: refacciones mayores, reemplazo de ascensores, obras de fachada, pintura general del edificio. Son siempre a cargo del propietario, nunca del inquilino.
+2. EXPENSAS EXTRAORDINARIAS NO HABITUALES
+Incluyen refacciones mayores, reemplazo de ascensores, obras de fachada y pintura general del edificio cuando no constituyen un servicio normal y permanente. Son siempre a cargo del propietario; el inquilino no puede ser obligado a pagarlas (art. 1209 CCyC).
+
+3. CRITERIO DE DISTRIBUCIÓN
+La liquidación debe indicar el concepto, el período y el coeficiente de participación de cada unidad funcional. Una expensa extraordinaria no se convierte en habitual por el solo hecho de ser facturada en cuotas.
 
 [[Pagina 2]]
-3. RESERVA DE FONDO
-El edificio debe constituir un fondo de reserva equivalente al menos al 5% de las expensas anuales para cubrir imprevistos.
+4. RESERVA DE FONDO
+El edificio constituye un fondo de reserva equivalente al menos al cinco por ciento (5%) de las expensas anuales para cubrir imprevistos y reparaciones.
 
-4. LIQUIDACIÓN MENSUAL
-El administrador expide la liquidación de expensas por cada unidad funcional antes del día 10 de cada mes.
+5. LIQUIDACIÓN MENSUAL
+El administrador expide la liquidación de expensas por unidad funcional antes del día 10 de cada mes y la pone a disposición de propietarios e inquilinos.
 
-5. MORA
-El propietario que no pague las expensas dentro de los 30 días incurre en mora y pasará intereses.
+6. MORA E INTERESES
+El propietario que no pague las expensas dentro de los treinta días incurre en mora y abonará los intereses pactados en el reglamento.
+
+7. RECLAMOS
+El inquilino que reciba un cargo por expensas extraordinarias no habituales puede solicitar la rectificación al administrador, con copia al propietario, invocando el artículo 1209 del CCyC.

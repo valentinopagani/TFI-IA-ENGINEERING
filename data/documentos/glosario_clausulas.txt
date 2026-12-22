@@ -1,23 +1,31 @@
 [[Pagina 1]]
-GLOSARIO DE CLÁUSULAS INMOBILIARIAS
-Definiciones y observaciones sobre cláusulas habituales en contratos de alquiler
+GLOSARIO DE CLÁUSULAS DE LOCACIÓN
+Definiciones y observaciones según el CCyC vigente 2026 (arts. 1187 a 1226)
 
-Depósito en garantía: Suma de dinero entregada al inicio del contrato como garantía de cumplimiento. Máximo un mes de alquiler según la Ley 27.551. Debe devolverse al finalizar el contrato.
+Depósito en garantía: suma entregada al inicio como garantía. El art. 1196 permite pactar libremente el monto, la moneda y la forma de devolución; no hay tope legal de un mes ni prohibición legal general de imputarlo al último mes. La cláusula debe ser expresa.
 
-Cláusula de ajustes: Establece cada cuánto y cómo se actualiza el monto del alquiler. Mínimo cada seis meses.
+Cláusula de ajuste: define periodicidad e índice de actualización del alquiler. El art. 1199 admite cualquier índice pactado, público o privado, en la misma moneda del contrato; no exige una periodicidad mínima de seis meses. Si el índice deja de publicarse, corresponde usar un índice oficial similar del INDEC cuando el precio está en pesos.
 
-Cláusula de expensas: Determina quién paga los gastos comunes del edificio. Las expensas ordinarias son del propietario salvo pacto en contrario.
+Cláusula de expensas: determina qué gastos comunes paga el inquilino. El art. 1209 solo permite trasladarle expensas derivadas de gastos habituales (servicios normales y permanentes), sean ordinarios o extraordinarios. Las expensas extraordinarias no habituales son del propietario.
 
 [[Pagina 2]]
-Cláusula de uso: Especifica que el inmueble se destina a vivienda de familia y prohíbe usos comerciales sin autorización.
+Cláusula de plazo: fija la duración. Las partes son libres de acordarla (art. 1198); si falta, la vivienda permanente se entiende por dos años y los demás destinos por tres. El máximo es de veinte años para vivienda y cincuenta para otros destinos (art. 1197).
 
-Cláusula de sublocación: Prohíbe al inquilino sublocar o ceder el contrato sin consentimiento del propietario.
+Cláusula de uso: destina el inmueble a vivienda y prohíbe cambiar el destino sin acuerdo (arts. 1194 y 1205).
 
-Cláusula de mantenimiento: Obliga al inquilino a usar razonablemente el inmueble y avisar sobre reparaciones necesarias.
+Cláusula de sublocación: regula la sublocación o cesión. Sin pacto en contrario se admite la sublocación parcial con comunicación fehaciente y derecho de oposición del locador dentro de diez días (art. 1214). La cesión se rige por los arts. 1213 y 1636 y siguientes.
 
-Cláusula de ingreso: Regula el acceso del propietario al inmueble, prohibiéndolo sin consentimiento salvo urgencias.
+Cláusula de mantenimiento: obliga al inquilino a conservar el inmueble y responder por los deterioros causados por su culpa; el desgaste por uso normal no se imputa (arts. 1206 y 1210).
+
+Cláusula de ingreso: regula el acceso del propietario. El CCyC no autoriza un ingreso arbitrario; suele pactarse consentimiento previo, salvo urgencia o reparaciones con preaviso (art. 1201).
 
 [[Pagina 3]]
-Cláusula de comisión inmobiliaria: Establece quién paga la comisión de la inmobiliaria. Generalmente es del propietario.
+Cláusula de comisión inmobiliaria: indica quién paga la comisión por la operación. Es válida si está pactada; si el contrato no la pone a cargo del inquilino, no integra su costo mensual.
 
-Observación: Cualquier cláusula que establezca que el inquilino puede deducir el depósito en garantía del último mes de alquiler es nula de pleno derecho por ser contraria a la Ley 27.551 (artículo 5°).
+Cláusula de rescisión anticipada: el inquilino puede resolver en cualquier momento abonando el diez por ciento (10%) del saldo del canon locativo futuro hasta la finalización pactada (art. 1221).
+
+Observaciones sobre cláusulas no aplicables:
+- La que pone a cargo del inquilino todas las expensas extraordinarias, sin limitarlas a gastos habituales, contradice el art. 1209.
+- La que permite rescindir sin indemnización alguna contradice el art. 1221, que exige el 10% del saldo del canon futuro.
+- La que afirma que existe un plazo mínimo legal obligatorio de tres años no refleja el texto vigente: el plazo es libre y, si falta, la vivienda se entiende por dos años (art. 1198).
+- La que impone ajustes solo cada seis meses como mínimo legal no refleja el art. 1199: la periodicidad es libre.

@@ -7,8 +7,10 @@ from uuid import uuid4
 from asesor_alquileres.application.ports.approval_port import ApprovalPort
 from asesor_alquileres.application.ports.repository_port import RepositoryPort
 from asesor_alquileres.application.ports.tracer_port import TracerPort
+from asesor_alquileres.application.tracer_nulo import NullTracer
+from asesor_alquileres.application.use_cases.resultados import ResultadoVisita
 from asesor_alquileres.domain.errors import FechaInvalida, InmuebleNoEncontrado
-from asesor_alquileres.domain.models import Visita
+from asesor_alquileres.domain.models import AccionAprobacion, EstadoVisita, Visita
 
 
 class AgendarVisita:
@@ -20,14 +22,14 @@ class AgendarVisita:
     ):
         self.repository = repository
         self.approval = approval
-        self.tracer = tracer
+        self.tracer = tracer or NullTracer()
 
     def ejecutar(
         self,
         inmueble_id: str,
         solicitante_id: str,
         fecha_propuesta: datetime,
-    ) -> dict:
+    ) -> ResultadoVisita:
         t0 = time.perf_counter()
         if not inmueble_id or not solicitante_id:
             raise ValueError("inmueble_id y solicitante_id son obligatorios")
@@ -55,13 +57,13 @@ class AgendarVisita:
             inmueble_id=inmueble_id,
             solicitante_id=solicitante_id,
             fecha_propuesta=fecha_propuesta,
-            estado="pendiente_aprobacion",
+            estado=EstadoVisita.PENDIENTE_APROBACION,
         )
 
         visita_guardada = self.repository.guardar_visita(visita)
 
         solicitud_id = self.approval.solicitar_aprobacion(
-            accion="agendar_visita",
+            accion=AccionAprobacion.AGENDAR_VISITA,
             contexto={
                 "visita_id": visita_id,
                 "inmueble_id": inmueble_id,
@@ -70,20 +72,19 @@ class AgendarVisita:
             },
         )
 
-        if self.tracer:
-            self.tracer.registrar_paso(
-                "use_case.agendar_visita",
-                (time.perf_counter() - t0) * 1000,
-                metadata={
-                    "inmueble_id": inmueble_id,
-                    "solicitante_id": solicitante_id,
-                    "visita_id": visita_id,
-                    "solicitud_id": solicitud_id,
-                },
-            )
+        self.tracer.registrar_paso(
+            "use_case.agendar_visita",
+            (time.perf_counter() - t0) * 1000,
+            metadata={
+                "inmueble_id": inmueble_id,
+                "solicitante_id": solicitante_id,
+                "visita_id": visita_id,
+                "solicitud_id": solicitud_id,
+            },
+        )
 
-        return {
-            "visita": visita_guardada,
-            "id_solicitud_aprobacion": solicitud_id,
-            "estado": "pendiente_aprobacion",
-        }
+        return ResultadoVisita(
+            visita=visita_guardada,
+            id_solicitud_aprobacion=solicitud_id,
+            estado=EstadoVisita.PENDIENTE_APROBACION,
+        )
