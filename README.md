@@ -24,8 +24,8 @@ Esta sección distingue lo verificado de lo que quedó bloqueado por el entorno.
 | Pregunta fuera del corpus | **Real y determinista** (gate denso, sin llamar al LLM) | `docs/resultados/fuera_corpus.json` |
 | Prompt injection y PII enmascarada | **Reales**, registrados en la traza | `data/trazas.jsonl` (eventos citados abajo) |
 | Docker | **Verificado real** (Docker Desktop + WSL2): `docker build` OK, `docker compose up -d` con `init` y `api` healthy, `rag_cargado=true`, `/costo`=340000.0, `/consulta` fuera de corpus sin LLM y MCP `initialize` OK; contenedor como UID 1000 | `Dockerfile`, `docker-compose.yml`, `docs/resultados/docker_smoke.json` |
-| CI en GitHub Actions | Workflow definido (lint + tipos + tests + build/compose smoke); **aún no ejecutado en GitHub** porque falta configurar el remoto | `.github/workflows/ci.yml` |
-| Repositorio remoto | **Pendiente**: los commits son locales en la rama `main`; el usuario debe agregar `origin` y hacer push | — |
+| CI en GitHub Actions | Workflow definido (lint + tipos + tests + build/compose smoke); **pendiente de re-ejecución en GitHub tras corregir los permisos UID/GID del job Docker** | `.github/workflows/ci.yml` |
+| Repositorio remoto | **Publicado** en `https://github.com/valentinopagani/TFI-IA-ENGINEERING` (rama `main`, upstream configurado) | `git remote -v` |
 
 **Bloqueo del LLM (por qué faltan respuestas reales):** la cuenta disponible es de OpenRouter sin créditos. Los modelos pagos responden `402 Insufficient credits` y los modelos gratuitos (`:free`) agotaron el cupo diario (`429 Rate limit exceeded: free-models-per-day`). El cupo se reinicia diariamente a las 00:00 UTC o se habilita agregando créditos. Sin eso no se pudieron generar: respuestas RAG, decisiones de cláusula, `golden_results` en modo `completo`, ni una traza de conversación completa con LLM. El sistema está listo para correrlos en cuanto haya cupo (comandos en la sección 8).
 
@@ -94,7 +94,7 @@ tfi-ai-engineering/
 │       ├── ejemplo_recuperacion.json
 │       └── fuera_corpus.json
 ├── data/
-│   ├── documentos/                  # 11 .txt con marcas [[Pagina N]] (29 páginas):
+│   ├── documentos/                  # 11 .txt con marcas [[Pagina N]] (29 páginas) + FUENTES.md
 │   │   ├── ccyc_locaciones.txt      # arts. 1187–1226 CCyC vigente 2026
 │   │   ├── ley_27737.txt            # modificación art. 1201
 │   │   ├── guia_inquilino.txt  glosario_clausulas.txt  reglamento_expensas.txt
@@ -380,7 +380,7 @@ En la corrida real, el mismo flujo registra además `agente.router`, `agente.ret
 ### Tests y CI
 - **130 tests** en `tests/unit` (dominio, puertos, casos de uso, seguridad/PII, retriever, agente, adaptador LLM, indexación) y `tests/integration` (API FastAPI con `TestClient`, MCP con cliente en memoria, SQLite real en `tmp_path`, persistencia del agente). Sin red: se importan los `.txt` versionados a una SQLite temporal, el retriever FAISS+BM25 es real (con embeddings deterministas de `FakeLLM`, el único doble del LLM), el `Tracer` escribe a un JSONL temporal y `conftest.py` desactiva LangSmith.
 - **Verificación local:** `pytest tests/unit tests/integration -q` → `130 passed`; `ruff check src tests scripts` OK; `mypy src` OK.
-- **CI (`.github/workflows/ci.yml`):** en push/PR a `main`: job `calidad` (Python 3.12: ruff, mypy, pytest) y job `docker` (build de imagen; `docker compose up -d --build` con clave dummy `sk-or-...` para construir el índice con embeddings locales; espera `/salud` hasta 180 s; valida `rag_cargado=true`, `agente_listo=true`, `/costo` = 340000.0 y `/consulta` fuera de corpus sin LLM; logs y `docker compose down -v`). **Aún no se ejecutó en GitHub** porque no hay remoto configurado; localmente los pasos de calidad y el smoke Docker están en verde (`docs/resultados/docker_smoke.json`).
+- **CI (`.github/workflows/ci.yml`):** en push/PR a `main`: job `calidad` (Python 3.12: ruff, mypy, pytest) y job `docker` (build de imagen; `docker compose up -d --build` con clave dummy `sk-or-...` para construir el índice con embeddings locales; espera `/salud` hasta 180 s; valida `rag_cargado=true`, `agente_listo=true`, `/costo` = 340000.0 y `/consulta` fuera de corpus sin LLM; logs y `docker compose down -v`). El job `docker` exporta `APP_UID`/`APP_GID` del runner para que el bind mount `./data` sea escribible. El job `calidad` pasó en el primer run; el job `docker` se corrigió y se verifica en el run siguiente (ver enlace en la sección 0).
 
 ### Golden set: recuperación y respuesta por separado
 `data/golden_set.jsonl` tiene 20 ítems: 15 `rag`, 3 `costo`, 2 `clausula`. `tests/eval/run_golden.py --modo recuperacion` (ejecutado real; salida en `tests/eval/golden_results.jsonl`) mide recuperación y citas con el índice real y deja explícitamente `respuesta_evaluada: false` / `null` en los ítems que requieren LLM; los costos se evalúan siempre porque son deterministas.
@@ -455,12 +455,7 @@ curl -s -X POST http://localhost:8000/agente -H 'Content-Type: application/json'
 # 3) Re-analizar trazas (ahora aparecerán llm.generar, agente.* y conversacion con tokens/costo)
 .venv/bin/python scripts/analizar_trazas.py
 ```
-Docker ya quedó verificado localmente (`docker compose up -d --build` con `/salud`, `/costo`, `/consulta` fuera de corpus y MCP; ver `docs/resultados/docker_smoke.json`). Para publicar:
-```bash
-git remote add origin <URL_DEL_REPO_GITHUB>
-git push -u origin main
-```
-El push dispara el workflow de CI; cuando pase en verde, actualizar la sección 0 con el enlace a la ejecución.
+Docker ya quedó verificado localmente (`docker compose up -d --build` con `/salud`, `/costo`, `/consulta` fuera de corpus y MCP; ver `docs/resultados/docker_smoke.json`). El repositorio ya está publicado en `https://github.com/valentinopagani/TFI-IA-ENGINEERING` (rama `main` con upstream `origin/main`): cada push dispara el workflow de CI. El estado y el enlace a la última corrida se mantienen en la sección 0.
 
 ---
 

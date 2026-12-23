@@ -48,6 +48,11 @@ jobs:
           # Clave dummy con prefijo sk-or-: usa embeddings locales (fastembed), sin llamar a OpenRouter
           OPENAI_API_KEY: sk-or-ci-dummy
         run: |
+          # El bind mount ./data pertenece al usuario del runner; el contenedor
+          # corre como usuario no root con este UID/GID (por defecto el runner
+          # usa UID 1001 en Ubuntu, distinto del 1000 del Dockerfile).
+          export APP_UID="$(id -u)"
+          export APP_GID="$(id -g)"
           docker compose up -d --build
           # La primera carga del modelo de embeddings local puede tardar ~1-2 min
           for i in $(seq 1 90); do
