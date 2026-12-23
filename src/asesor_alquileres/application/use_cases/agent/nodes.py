@@ -80,8 +80,8 @@ def nodo_router(state: AgentState, llm: LLMPort) -> dict[str, Any]:
         "inmueble_id, contrato_id, texto_clausula, solicitante_id, fecha_propuesta (ISO 8601)."
     )
     mensajes = [
-        {"rol": "sistema", "contenido": prompt},
-        {"rol": "usuario", "contenido": consulta},
+        {"role": "system", "content": prompt},
+        {"role": "user", "content": consulta},
     ]
     clasificacion = llm.generar(mensajes, temperatura=0.0)
     intencion, parametros_llm = _parsear_clasificacion(clasificacion)

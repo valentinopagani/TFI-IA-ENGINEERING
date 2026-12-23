@@ -75,10 +75,10 @@ class VerificarClausula:
             (r.documento, r.pagina, r.contenido) for r in resultados
         )
         mensajes = [
-            {"rol": "sistema", "contenido": PROMPT_SISTEMA_CLAUSULA},
+            {"role": "system", "content": PROMPT_SISTEMA_CLAUSULA},
             {
-                "rol": "usuario",
-                "contenido": (
+                "role": "user",
+                "content": (
                     f"Cláusula a verificar:\n{texto_clausula}\n\n"
                     f"Contrato: {contrato.id}, inmueble {contrato.inmueble_id}, "
                     f"vigente desde {contrato.fecha_inicio} hasta {contrato.fecha_fin}.\n\n"

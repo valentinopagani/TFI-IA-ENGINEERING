@@ -15,7 +15,7 @@ Dentro de WSL, verificación en el mismo orden que CI:
 ```bash
 .venv/bin/ruff check src tests scripts
 .venv/bin/mypy src
-.venv/bin/python -m pytest tests/unit tests/integration -q   # 130 tests, sin red
+.venv/bin/python -m pytest tests/unit tests/integration -q   # 131 tests, sin red
 .venv/bin/python -m pytest tests/unit/test_agent.py::test_rutas_condicionales -q
 ```
 

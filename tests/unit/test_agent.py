@@ -54,8 +54,12 @@ def test_agente_consulta_documento(config_aislado, llm):
     assert all(c["pagina"] >= 1 for c in resultado["citas"])
     assert "No se puede deducir" in resultado["respuesta"]
     assert len(llm.llamadas) == 2
+    for llamada in llm.llamadas:
+        assert all(
+            set(m) == {"role", "content"} for m in llamada["mensajes"]
+        )
     # El segundo prompt al LLM incluye el contexto recuperado con cita
-    prompt_responder = llm.llamadas[1]["mensajes"][1]["contenido"]
+    prompt_responder = llm.llamadas[1]["mensajes"][1]["content"]
     primera = resultado["citas"][0]
     assert f"[{primera['documento']}, p. {primera['pagina']}]" in prompt_responder
 
@@ -262,6 +266,33 @@ def test_agente_registra_pasos_y_traza_de_conversacion(
         "responder",
     ]
     assert trazas[-1]["metadata"]["intencion"] == "calcular_costo"
+
+
+def test_agente_router_traza_la_intencion_de_cada_turno(
+    config_aislado, llm, tracer
+):
+    config_aislado.agente = config_aislado.crear_agente(checkpointer=MemorySaver())
+    llm.respuestas = [
+        _json("calcular_costo", {"inmueble_id": "inmueble_001"}),
+        _json("consulta_documento"),
+        "El propietario paga las expensas [contrato_modelo.txt, p. 2].",
+    ]
+    config_aislado.agente.ejecutar(
+        "¿Cuánto sale el inmueble_001?", sesion_id="s-turnos"
+    )
+    config_aislado.agente.ejecutar(
+        "¿Quién paga las expensas extraordinarias?", sesion_id="s-turnos"
+    )
+
+    router = [
+        evento
+        for evento in leer_eventos(tracer.ruta)
+        if evento["nombre"] == "agente.router"
+    ]
+    assert [e["metadata"]["intencion"] for e in router] == [
+        "calcular_costo",
+        "consulta_documento",
+    ]
 
 
 def test_agente_bloqueo_injection_registra_paso(config_aislado, tracer):

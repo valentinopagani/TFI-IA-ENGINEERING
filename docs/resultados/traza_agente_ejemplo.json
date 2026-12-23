@@ -1,0 +1,398 @@
+{
+  "fecha": "2026-12-23",
+  "nota": "Eventos reales de data/trazas.jsonl para el smoke con LLM (dos turnos del agente en la misma sesion).",
+  "sesion_id": "demo_agente_real_20261223_2",
+  "eventos": [
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:38:50.599560+00:00",
+      "nombre": "embedding.local",
+      "latencia_ms": 16226.09,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:38:56.457172+00:00",
+      "nombre": "embedding.local",
+      "latencia_ms": 60.23,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:38:56.559599+00:00",
+      "nombre": "retriever.buscar",
+      "latencia_ms": 162.69,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "consulta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+        "k": 5,
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:38:56.560106+00:00",
+      "nombre": "use_case.responder_consulta.retriever",
+      "latencia_ms": 163.21,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "pregunta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:04.793613+00:00",
+      "nombre": "llm.generar",
+      "latencia_ms": 8233.02,
+      "tokens_entrada": 1594,
+      "tokens_salida": 497,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "modelo_solicitado": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "proveedor": "openrouter",
+        "fallback": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:04.794576+00:00",
+      "nombre": "use_case.responder_consulta.llm",
+      "latencia_ms": 8234.02,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:04.891352+00:00",
+      "nombre": "embedding.local",
+      "latencia_ms": 68.24,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:04.894160+00:00",
+      "nombre": "retriever.buscar",
+      "latencia_ms": 71.07,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "consulta": "El inquilino paga todas las expensas extraordinarias del edificio",
+        "k": 5,
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:04.895052+00:00",
+      "nombre": "use_case.verificar_clausula.retriever",
+      "latencia_ms": 77.82,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "contrato_id": "contrato_001",
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:16.758561+00:00",
+      "nombre": "llm.generar",
+      "latencia_ms": 11858.81,
+      "tokens_entrada": 1381,
+      "tokens_salida": 948,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "modelo_solicitado": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "proveedor": "openrouter",
+        "fallback": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:16.760319+00:00",
+      "nombre": "use_case.verificar_clausula.llm",
+      "latencia_ms": 11860.67,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.227849+00:00",
+      "nombre": "llm.generar",
+      "latencia_ms": 2418.53,
+      "tokens_entrada": 297,
+      "tokens_salida": 121,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "modelo_solicitado": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "proveedor": "openrouter",
+        "fallback": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.233640+00:00",
+      "nombre": "agente.router",
+      "latencia_ms": 2424.32,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "calcular_costo"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.244635+00:00",
+      "nombre": "use_case.calcular_costo",
+      "latencia_ms": 5.0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "inmueble_id": "inmueble_001",
+        "total": 340000.0,
+        "comision_a_cargo_del_inquilino": true
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.245630+00:00",
+      "nombre": "agente.tools_ejecutor",
+      "latencia_ms": 5.93,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "calcular_costo",
+        "herramienta": "calcular_costo",
+        "requiere_aprobacion": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.255609+00:00",
+      "nombre": "agente.responder",
+      "latencia_ms": 2.99,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "calcular_costo"
+      }
+    },
+    {
+      "tipo": "traza",
+      "timestamp": "2026-12-23T16:39:19.331885+00:00",
+      "nombre": "conversacion",
+      "pasos": [
+        {
+          "nodo": "router",
+          "intencion": "calcular_costo"
+        },
+        {
+          "nodo": "tools_ejecutor",
+          "herramienta": "calcular_costo"
+        },
+        {
+          "nodo": "responder"
+        }
+      ],
+      "metadata": {
+        "sesion_id": "demo_agente_real_20261223_2",
+        "intencion": "calcular_costo",
+        "requiere_aprobacion": false,
+        "id_aprobacion_pendiente": null,
+        "cantidad_citas": 0,
+        "latencia_total_ms": 2550.28
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:19.333044+00:00",
+      "nombre": "agente.ejecutar",
+      "latencia_ms": 2550.28,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "sesion_id": "demo_agente_real_20261223_2",
+        "intencion": "calcular_costo",
+        "requiere_aprobacion": false,
+        "id_aprobacion_pendiente": null,
+        "cantidad_citas": 0,
+        "latencia_total_ms": 2550.28
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:22.833677+00:00",
+      "nombre": "llm.generar",
+      "latencia_ms": 3438.03,
+      "tokens_entrada": 291,
+      "tokens_salida": 101,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "modelo_solicitado": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "proveedor": "openrouter",
+        "fallback": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:22.834862+00:00",
+      "nombre": "agente.router",
+      "latencia_ms": 3439.25,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "consulta_documento"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:22.906816+00:00",
+      "nombre": "embedding.local",
+      "latencia_ms": 67.3,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:22.909655+00:00",
+      "nombre": "retriever.buscar",
+      "latencia_ms": 70.16,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "consulta": "¿Quién paga las expensas extraordinarias?",
+        "k": 5,
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:22.913355+00:00",
+      "nombre": "agente.retriever",
+      "latencia_ms": 73.85,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "consulta_documento",
+        "resultados": 5
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:28.329737+00:00",
+      "nombre": "llm.generar",
+      "latencia_ms": 5406.78,
+      "tokens_entrada": 1073,
+      "tokens_salida": 270,
+      "costo_usd": 0.0,
+      "metadata": {
+        "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "modelo_solicitado": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "proveedor": "openrouter",
+        "fallback": false
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:28.334906+00:00",
+      "nombre": "agente.responder",
+      "latencia_ms": 5412.08,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "intencion": "consulta_documento",
+        "citas": 5
+      }
+    },
+    {
+      "tipo": "traza",
+      "timestamp": "2026-12-23T16:39:28.359461+00:00",
+      "nombre": "conversacion",
+      "pasos": [
+        {
+          "nodo": "router",
+          "intencion": "consulta_documento"
+        },
+        {
+          "nodo": "retriever",
+          "resultados": 5
+        },
+        {
+          "nodo": "responder"
+        }
+      ],
+      "metadata": {
+        "sesion_id": "demo_agente_real_20261223_2",
+        "intencion": "consulta_documento",
+        "requiere_aprobacion": false,
+        "id_aprobacion_pendiente": null,
+        "cantidad_citas": 5,
+        "latencia_total_ms": 8992.26
+      }
+    },
+    {
+      "tipo": "paso",
+      "timestamp": "2026-12-23T16:39:28.360291+00:00",
+      "nombre": "agente.ejecutar",
+      "latencia_ms": 8992.26,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "costo_usd": 0.0,
+      "metadata": {
+        "sesion_id": "demo_agente_real_20261223_2",
+        "intencion": "consulta_documento",
+        "requiere_aprobacion": false,
+        "id_aprobacion_pendiente": null,
+        "cantidad_citas": 5,
+        "latencia_total_ms": 8992.26
+      }
+    }
+  ]
+}

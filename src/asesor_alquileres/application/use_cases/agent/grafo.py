@@ -30,8 +30,10 @@ from asesor_alquileres.application.use_cases.contenedor import CasosDeUso
 def _metadata_nodo(state: AgentState, resultado: dict[str, Any] | None) -> dict[str, Any]:
     """Resumen breve para la traza de cada nodo (el tracer enmascara PII)."""
     meta: dict[str, Any] = {}
-    if state.get("intencion"):
-        meta["intencion"] = state["intencion"]
+    # El resultado del nodo tiene prioridad: el router actualiza la intención del turno.
+    intencion = (resultado or {}).get("intencion") or state.get("intencion")
+    if intencion:
+        meta["intencion"] = intencion
     if resultado:
         if "contexto_rag" in resultado:
             meta["resultados"] = len(resultado["contexto_rag"] or [])

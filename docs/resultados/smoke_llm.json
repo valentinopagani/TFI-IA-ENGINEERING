@@ -1,0 +1,117 @@
+{
+  "fecha": "2026-12-23",
+  "via": "FastAPI TestClient con lifespan real, indice real y LLM OpenRouter (sin dobles)",
+  "proveedor": "openrouter",
+  "modelo": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "salud": {
+    "status": 200,
+    "estado": "ok",
+    "rag_cargado": true,
+    "agente_listo": true,
+    "proveedor_llm": "openrouter"
+  },
+  "consulta": {
+    "status": 200,
+    "pregunta": "¿Puedo deducir el depósito en garantía del último mes de alquiler?",
+    "respuesta": "Sí, puedes deducir el depósito en garantía del último mes de alquiler, siempre que la cláusula sea expresa, ya que la normativa no establece tope legal ni prohibición general para imputarlo al último mes. [glosario_clausulas.txt, p. 1]",
+    "citas": [
+      {
+        "documento": "contratos/contrato_003.txt",
+        "pagina": 1
+      },
+      {
+        "documento": "glosario_clausulas.txt",
+        "pagina": 1
+      },
+      {
+        "documento": "contrato_modelo.txt",
+        "pagina": 2
+      },
+      {
+        "documento": "contratos/contrato_005.txt",
+        "pagina": 1
+      },
+      {
+        "documento": "contratos/contrato_002.txt",
+        "pagina": 1
+      }
+    ],
+    "documentos": [
+      "contratos/contrato_003.txt",
+      "glosario_clausulas.txt",
+      "contrato_modelo.txt",
+      "contratos/contrato_005.txt",
+      "contratos/contrato_002.txt"
+    ]
+  },
+  "clausula": {
+    "status": 200,
+    "contrato_id": "contrato_001",
+    "texto_clausula": "El inquilino paga todas las expensas extraordinarias del edificio",
+    "aplica": false,
+    "explicacion": "[contratos/contrato_001.txt, p. 2] \"Las expensas extraordinarias que no deriven de gastos habituales quedan exclusivamente a cargo del propietario, de acuerdo con el artículo 1209 del CCyC.\"\n[contratos/contrato_002.txt, p. 2] \"Las expensas extraordinarias no habituales están a cargo del propietario (art. 1209 CCyC).\"\n[glosario_clausulas.txt, p. 1] \"art. 1209 solo permite trasladarle expensas derivadas de gastos habituales (servicios normales y permanentes), sean ordinarios o extraordinarios. Las expensas extraordinarias no habituales son del propietario.\"",
+    "citas": [
+      {
+        "documento": "contratos/contrato_001.txt",
+        "pagina": 2
+      },
+      {
+        "documento": "contratos/contrato_002.txt",
+        "pagina": 2
+      },
+      {
+        "documento": "contrato_modelo.txt",
+        "pagina": 2
+      },
+      {
+        "documento": "glosario_clausulas.txt",
+        "pagina": 1
+      },
+      {
+        "documento": "contratos/contrato_004.txt",
+        "pagina": 2
+      }
+    ]
+  },
+  "agente_turno_1": {
+    "status": 200,
+    "mensaje": "¿Cuánto cuesta por mes el inmueble_001?",
+    "sesion_id": "demo_agente_real_20261223_2",
+    "respuesta": "Alquiler: $280,000.00 + Expensas habituales: $45,000.00 + Comisión amortizada (única/12): $15,000.00 = Total: $340,000.00",
+    "intencion": "calcular_costo",
+    "citas": [],
+    "requiere_aprobacion": false,
+    "id_aprobacion_pendiente": null
+  },
+  "agente_turno_2": {
+    "status": 200,
+    "mensaje": "¿Quién paga las expensas extraordinarias?",
+    "sesion_id": "demo_agente_real_20261223_2",
+    "respuesta": "El propietario paga las expensas extraordinarias. [contrato_modelo.txt, p. 2]",
+    "intencion": "consulta_documento",
+    "citas": [
+      {
+        "documento": "glosario_clausulas.txt",
+        "pagina": 1
+      },
+      {
+        "documento": "contrato_modelo.txt",
+        "pagina": 2
+      },
+      {
+        "documento": "ccyc_locaciones.txt",
+        "pagina": 4
+      },
+      {
+        "documento": "glosario_clausulas.txt",
+        "pagina": 3
+      },
+      {
+        "documento": "contratos/contrato_001.txt",
+        "pagina": 2
+      }
+    ],
+    "requiere_aprobacion": false,
+    "id_aprobacion_pendiente": null
+  }
+}

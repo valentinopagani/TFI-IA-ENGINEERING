@@ -27,6 +27,11 @@ from asesor_alquileres.rutas import (
     ruta_trazas_por_defecto,
 )
 
+# La trazabilidad del proyecto es local (data/trazas.jsonl): se desactiva LangSmith
+# aunque el .env local lo tenga habilitado, para no enviar consultas a un tercero.
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
+os.environ["LANGSMITH_TRACING"] = "false"
+
 if TYPE_CHECKING:
     from asesor_alquileres.application.use_cases.agent.servicio import AgenteConversacional
 

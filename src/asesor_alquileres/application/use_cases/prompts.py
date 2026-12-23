@@ -50,6 +50,6 @@ def formatear_contexto(
 def construir_mensajes_rag(pregunta: str, contexto: str) -> list[dict[str, str]]:
     """Arma los mensajes sistema+usuario para una consulta RAG con contexto citado."""
     return [
-        {"rol": "sistema", "contenido": PROMPT_SISTEMA_RAG},
-        {"rol": "usuario", "contenido": f"Contexto:\n{contexto}\n\nPregunta: {pregunta}"},
+        {"role": "system", "content": PROMPT_SISTEMA_RAG},
+        {"role": "user", "content": f"Contexto:\n{contexto}\n\nPregunta: {pregunta}"},
     ]

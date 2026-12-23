@@ -114,7 +114,9 @@ def test_responder_consulta_con_resultados_y_trazas(llm, retriever, tracer):
     )
     assert any(cita["documento"].endswith(".txt") for cita in resultado.citas)
     assert len(llm.llamadas) == 1
-    prompt_usuario = llm.llamadas[0]["mensajes"][1]["contenido"]
+    mensajes = llm.llamadas[0]["mensajes"]
+    assert all(set(m) == {"role", "content"} for m in mensajes)
+    prompt_usuario = mensajes[1]["content"]
     primera = resultado.citas[0]
     assert f"[{primera['documento']}, p. {primera['pagina']}]" in prompt_usuario
     nombres = _nombres(leer_eventos(tracer.ruta))
@@ -287,6 +289,9 @@ def test_verificar_clausula_no_aplica(repo, retriever, tracer):
     assert len(resultado.citas) > 0
     assert all(cita["pagina"] >= 1 for cita in resultado.citas)
     assert len(llm.llamadas) == 1
+    assert all(
+        set(m) == {"role", "content"} for m in llm.llamadas[0]["mensajes"]
+    )
     nombres = _nombres(leer_eventos(tracer.ruta))
     assert "use_case.verificar_clausula.retriever" in nombres
     assert "use_case.verificar_clausula.llm" in nombres
